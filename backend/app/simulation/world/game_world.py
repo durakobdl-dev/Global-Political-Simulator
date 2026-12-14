@@ -55,7 +55,46 @@ class GameWorld:
         return TickReport(day=self.time.day_index, events=list(self._events))
 
     def get(self, country_id: str):
-        return None
+        from app.models.country import Country
+        return self.session.get(Country, country_id)
 
     def all_countries(self):
-        return []
+        from app.models.country import Country
+        return self.session.query(Country).all()
+
+    def run_economy_tick(self) -> None:
+        """Run the economy sub-engine for every country, then persist.
+
+        Order per country: sectors→GDP, trade (symmetric across the world),
+        budget/debt, inflation. Events are collected and drained via
+        ``drain_events``.
+        """
+        from app.services.economy.gdp import compute_gdp
+        from app.services.economy.budget import update_budget_debt
+        from app.services.economy.inflation import update_inflation
+        from app.services.economy.trade import apply_trade
+
+        countries = self.all_countries()
+        by_id = {c.id: c for c in countries}
+        day = self.time.day_index
+
+        # 1) GDP from sectors (only when a country has sector data)
+        for c in countries:
+            if c.sectors:
+                c.gdp_usd = compute_gdp(c, c.sectors, tech_mult=1.0)
+
+        # 2) trade — symmetric flow; every country trades against the rest
+        for c in countries:
+            others = [by_id[o] for o in by_id if o != c.id]
+            apply_trade(c, others, day=day)
+
+        # 3) budget & debt
+        for c in countries:
+            update_budget_debt(c)
+
+        # 4) inflation
+        for c in countries:
+            for ev in update_inflation(c, day=day):
+                self._events.append(ev)
+
+        self.session.commit()

@@ -28,3 +28,10 @@ class Country(Base):
     data_source = Column(JSON, default=dict)  # per-field source strings
     confidence_level = Column(Float, default=1.0)
     is_player = Column(Boolean, default=False)
+
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+        # Plain in-memory attributes (not columns; reset per load).
+        self.sectors: dict = {}
+        self.trade_balance: float = 0.0
+        self.trade_revenue: float = 0.0
