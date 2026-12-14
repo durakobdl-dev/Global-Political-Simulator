@@ -5,7 +5,8 @@ from app.models.country import Country
 from app.models.region import Region
 from app.models.event import EventLog
 from app.models.snapshot import WorldSnapshot
+from app.models.technology import Technology
 
 __all__ = [
-    "Base", "Country", "Region", "EventLog", "WorldSnapshot",
+    "Base", "Country", "Region", "EventLog", "WorldSnapshot", "Technology",
 ]

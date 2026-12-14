@@ -78,10 +78,17 @@ class GameWorld:
         by_id = {c.id: c for c in countries}
         day = self.time.day_index
 
+        from app.services.technology.engine import tech_multiplier, invest_rd
+
+        # 0) R&D investment advances tech levels (deterministic)
+        for c in countries:
+            invest_rd(c, rd_share=c.rd_share or 0.0, session=self.session)
+
         # 1) GDP from sectors (only when a country has sector data)
         for c in countries:
-            if c.sectors:
-                c.gdp_usd = compute_gdp(c, c.sectors, tech_mult=1.0)
+            sectors = getattr(c, "sectors", None) or {}
+            if sectors:
+                c.gdp_usd = compute_gdp(c, sectors, tech_mult=tech_multiplier(self.session, c.id))
 
         # 2) trade — symmetric flow; every country trades against the rest
         for c in countries:
