@@ -12,6 +12,7 @@ from app.models.infrastructure import Infrastructure
 from app.models.politics import Party, Election, Government
 from app.models.diplomacy import BilateralRelation, Alliance
 from app.models.military import MilitaryPower
+from app.models.news import NewsItem
 
 __all__ = [
     "Base", "Country", "Region", "EventLog", "WorldSnapshot", "Technology",
@@ -19,4 +20,5 @@ __all__ = [
     "Party", "Election", "Government",
     "BilateralRelation", "Alliance",
     "MilitaryPower",
+    "NewsItem",
 ]

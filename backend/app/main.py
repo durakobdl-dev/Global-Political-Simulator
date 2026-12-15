@@ -19,6 +19,10 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="Global Political Simulator", lifespan=lifespan)
 
+from app.api.v1.endpoints import news as news_endpoints  # noqa: E402
+
+app.include_router(news_endpoints.router)
+
 
 @app.get("/health")
 def health():
