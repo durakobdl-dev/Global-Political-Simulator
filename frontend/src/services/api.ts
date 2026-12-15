@@ -17,6 +17,16 @@ export interface NewsItem {
   event_id: string
 }
 
+export interface RegionStats {
+  id: string
+  name: string
+  weight: number
+  population: number
+  gdp_usd: number
+  development_index: number
+  unrest: number
+}
+
 export interface PolicyBody {
   action:
     | 'set_tax_rate'
@@ -64,6 +74,7 @@ export interface CountryStats {
 export const api = {
   getCountry: (id: string) => request<CountryStats>(`/api/countries/${id}`),
   getWorld: () => request<CountryStats[]>('/api/world'),
+  getRegions: (id: string) => request<RegionStats[]>(`/api/countries/${id}/regions`),
   getSim: () => request<SimClock>('/api/sim'),
   postPolicy: (id: string, body: PolicyBody) =>
     request<{ applied: string[] }>(`/api/countries/${id}/policy`, {

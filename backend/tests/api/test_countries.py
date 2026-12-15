@@ -145,3 +145,27 @@ def test_unknown_action_400(client, db_session):
 def test_policy_on_missing_country_404(client, db_session):
     assert client.post("/api/countries/ZZ/policy",
                        json={"action": "invest"}).status_code == 404
+
+
+def test_regions_endpoint_lists_allocated_regions(client, db_session):
+    from app.services.regions.engine import allocate_regions
+    c = _seed(db_session, "US", name="United States",
+              population=100_000, gdp_usd=8.0e12)
+    n = len(allocate_regions(c, db_session))
+    db_session.commit()
+    r = client.get("/api/countries/US/regions")
+    assert r.status_code == 200
+    rows = r.json()
+    assert len(rows) == n
+    assert sum(x["weight"] for x in rows) == 1.0
+    assert all(x["name"].startswith("Region") for x in rows)
+
+
+def test_regions_endpoint_empty_country_returns_empty(client, db_session):
+    _seed(db_session, "FR", name="France")
+    r = client.get("/api/countries/FR/regions")
+    assert r.status_code == 200 and r.json() == []
+
+
+def test_regions_endpoint_missing_country_404(client, db_session):
+    assert client.get("/api/countries/ZZ/regions").status_code == 404

@@ -1,17 +1,44 @@
 import { useEffect } from 'react'
-import { useParams, useNavigate, Route, Routes } from 'react-router-dom'
+import {
+  useParams,
+  useNavigate,
+  useLocation,
+  NavLink,
+  Route,
+  Routes,
+} from 'react-router-dom'
 import Dashboard from './pages/Dashboard'
+import MapPage from './pages/MapPage'
 
 export default function App() {
+  const location = useLocation()
+  const isMap = location.pathname === '/map'
   return (
     <div className="min-h-screen bg-gray-950 text-gray-100">
       <nav className="flex items-center gap-4 border-b border-gray-800 px-6 py-3">
         <span className="font-semibold">Global Political Simulator</span>
-        <CountryPicker />
+        <NavLink
+          to="/country/US"
+          className={({ isActive }) =>
+            isActive ? 'text-blue-400' : 'text-gray-400 hover:text-white'
+          }
+        >
+          Dashboard
+        </NavLink>
+        <NavLink
+          to="/map"
+          className={({ isActive }) =>
+            isActive ? 'text-blue-400' : 'text-gray-400 hover:text-white'
+          }
+        >
+          Map
+        </NavLink>
+        {isMap ? null : <CountryPicker />}
       </nav>
       <Routes>
         <Route path="/" element={<IndexRedirect />} />
         <Route path="/country/:id" element={<CountryRoute />} />
+        <Route path="/map" element={<MapPage />} />
       </Routes>
     </div>
   )
@@ -34,13 +61,14 @@ function CountryRoute() {
 function CountryPicker() {
   const nav = useNavigate()
   return (
-    <label className="flex items-center gap-2 text-sm">
+    <label className="ml-auto flex items-center gap-2 text-sm">
       <span className="text-gray-400">Country</span>
       <input
         placeholder="US"
         onKeyDown={(e) => {
-          if (e.key === 'Enter') {
-            nav(`/country/${(e.target as HTMLInputElement).value.toUpperCase()}`)
+          const value = (e.target as HTMLInputElement).value
+          if (e.key === 'Enter' && value) {
+            nav(`/country/${encodeURIComponent(value.toUpperCase())}`)
           }
         }}
         className="w-20 rounded border border-gray-700 bg-gray-900 px-2 py-1"

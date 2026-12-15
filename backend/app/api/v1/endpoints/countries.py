@@ -63,6 +63,23 @@ def get_country(country_id: str, db: Session = Depends(get_db)):
     return _card(c)
 
 
+@router.get("/countries/{country_id}/regions")
+def get_regions(country_id: str, db: Session = Depends(get_db)):
+    """Statistical regions of a country (map overlay data)."""
+    if db.get(Country, country_id) is None:
+        raise HTTPException(status_code=404, detail="Country not found")
+    from app.models.region import Region
+    rows = (db.query(Region)
+            .filter_by(country_id=country_id)
+            .order_by(Region.id).all())
+    return [
+        {"id": r.id, "name": r.name, "weight": r.weight,
+         "population": r.population, "gdp_usd": r.gdp_usd,
+         "development_index": r.development_index, "unrest": r.unrest}
+        for r in rows
+    ]
+
+
 class PolicyBody(BaseModel):
     action: str
     value: Optional[float] = None
