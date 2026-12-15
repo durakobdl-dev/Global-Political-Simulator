@@ -9,8 +9,10 @@ from app.models.technology import Technology
 from app.models.energy import EnergyProfile
 from app.models.ecology import Ecology
 from app.models.infrastructure import Infrastructure
+from app.models.politics import Party, Election, Government
 
 __all__ = [
     "Base", "Country", "Region", "EventLog", "WorldSnapshot", "Technology",
     "EnergyProfile", "Ecology", "Infrastructure",
+    "Party", "Election", "Government",
 ]

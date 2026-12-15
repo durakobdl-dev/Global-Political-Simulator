@@ -110,6 +110,53 @@ class GameWorld:
 
         self.session.commit()
 
+    def run_politics_tick(self) -> None:
+        """Year-boundary elections + governments + confidence votes.
+
+        Elections fire on days divisible by 365 (day 365, 730, ...).
+        Confidence votes run every year-boundary for active governments;
+        a fall schedules a snap election on the next day.
+        """
+        from app.services.politics.engine import (
+            run_election, form_government, confidence_vote)
+        from app.models.politics import Government
+
+        day = self.time.day_index
+        if day == 0 or day % 365 != 0:
+            return
+
+        for c in self.all_countries():
+            election = run_election(self.session, c, day=day)
+            if election is None:
+                continue
+            form_government(self.session, c, election)
+            ev = GameEvent(category="politics", title=f"Election in {c.id}",
+                           description=f"Election held in {c.name} on day {day}.",
+                           day=day, country_id=c.id,
+                           payload={"type": "election", "country_id": c.id,
+                                    "winner_party_id": election.winner_party_id})
+            self.bus.publish(ev)
+            self._events.append(ev)
+
+        # Confidence votes for every active government
+        active = (self.session.query(Government)
+                  .filter(Government.resigned == False)  # noqa: E712
+                  .all())
+        for gov in active:
+            country = self.get(gov.country_id)
+            if country is None:
+                continue
+            result = confidence_vote(self.session, country, gov)
+            if result.resigned:
+                ev = GameEvent(category="politics", title=f"Government falls in {country.id}",
+                               description=f"{country.name} government lost confidence vote.",
+                               day=day, country_id=country.id,
+                               payload={"type": "government_fall", "country_id": country.id})
+                self.bus.publish(ev)
+                self._events.append(ev)
+
+        self.session.commit()
+
     def run_infrastructure_tick(self) -> None:
         """Yearly application: hospitals feed health_index, schools feed
         education_index. No-op on non-year-boundary days."""
