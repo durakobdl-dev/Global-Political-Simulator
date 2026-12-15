@@ -21,9 +21,11 @@ app = FastAPI(title="Global Political Simulator", lifespan=lifespan)
 
 from app.api.v1.endpoints import news as news_endpoints  # noqa: E402
 from app.api.v1.endpoints import admin as admin_endpoints  # noqa: E402
+from app.api.v1.endpoints import countries as country_endpoints  # noqa: E402
 
 app.include_router(news_endpoints.router)
 app.include_router(admin_endpoints.router)
+app.include_router(country_endpoints.router)
 
 
 @app.get("/health")
