@@ -9,10 +9,12 @@ import {
 } from 'react-router-dom'
 import Dashboard from './pages/Dashboard'
 import MapPage from './pages/MapPage'
+import NewsPage from './pages/NewsPage'
+import AdminPage from './pages/AdminPage'
 
 export default function App() {
   const location = useLocation()
-  const isMap = location.pathname === '/map'
+  const hidePicker = ['/map', '/news', '/admin'].includes(location.pathname)
   return (
     <div className="min-h-screen bg-gray-950 text-gray-100">
       <nav className="flex items-center gap-4 border-b border-gray-800 px-6 py-3">
@@ -33,12 +35,30 @@ export default function App() {
         >
           Map
         </NavLink>
-        {isMap ? null : <CountryPicker />}
+        <NavLink
+          to="/news"
+          className={({ isActive }) =>
+            isActive ? 'text-blue-400' : 'text-gray-400 hover:text-white'
+          }
+        >
+          News
+        </NavLink>
+        <NavLink
+          to="/admin"
+          className={({ isActive }) =>
+            isActive ? 'text-blue-400' : 'text-gray-400 hover:text-white'
+          }
+        >
+          Admin
+        </NavLink>
+        {hidePicker ? null : <CountryPicker />}
       </nav>
       <Routes>
         <Route path="/" element={<IndexRedirect />} />
         <Route path="/country/:id" element={<CountryRoute />} />
         <Route path="/map" element={<MapPage />} />
+        <Route path="/news" element={<NewsPage />} />
+        <Route path="/admin" element={<AdminPage />} />
       </Routes>
     </div>
   )
