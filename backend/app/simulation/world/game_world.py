@@ -14,6 +14,7 @@ from app.database.db import SessionLocal
 from app.simulation.clock import GameTime
 from app.simulation.events.event import GameEvent
 from app.simulation.events.event_bus import EventBus
+from app.services.ecology.engine import update_pollution, roll_disaster
 
 
 @dataclass
@@ -102,6 +103,33 @@ class GameWorld:
         # 4) inflation
         for c in countries:
             for ev in update_inflation(c, day=day):
+                self._events.append(ev)
+
+        self.session.commit()
+
+    def run_ecology_tick(self) -> None:
+        """Pollution growth + seeded disaster rolls for every country.
+
+        Clean-tech level comes from the technology engine's energy domain.
+        Disaster events are published to the bus and queued for draining.
+        """
+        from app.models.technology import Technology
+
+        countries = self.all_countries()
+        day = self.time.day_index
+
+        for c in countries:
+            clean_level = 0
+            tech = (self.session.query(Technology)
+                    .filter_by(country_id=c.id, name="energy").first())
+            if tech is not None:
+                clean_level = tech.level or 0
+            update_pollution(c, self.session, clean_tech_level=clean_level)
+
+        for c in countries:
+            ev = roll_disaster(self, day=day, seed_base=f"W1:{c.id}")
+            if ev is not None:
+                self.bus.publish(ev)
                 self._events.append(ev)
 
         self.session.commit()
