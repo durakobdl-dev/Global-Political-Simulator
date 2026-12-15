@@ -13,6 +13,7 @@ from app.models.politics import Party, Election, Government
 from app.models.diplomacy import BilateralRelation, Alliance
 from app.models.military import MilitaryPower
 from app.models.news import NewsItem
+from app.models.admin import SimState
 
 __all__ = [
     "Base", "Country", "Region", "EventLog", "WorldSnapshot", "Technology",
@@ -21,4 +22,5 @@ __all__ = [
     "BilateralRelation", "Alliance",
     "MilitaryPower",
     "NewsItem",
+    "SimState",
 ]
