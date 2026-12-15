@@ -11,10 +11,12 @@ from app.models.ecology import Ecology
 from app.models.infrastructure import Infrastructure
 from app.models.politics import Party, Election, Government
 from app.models.diplomacy import BilateralRelation, Alliance
+from app.models.military import MilitaryPower
 
 __all__ = [
     "Base", "Country", "Region", "EventLog", "WorldSnapshot", "Technology",
     "EnergyProfile", "Ecology", "Infrastructure",
     "Party", "Election", "Government",
     "BilateralRelation", "Alliance",
+    "MilitaryPower",
 ]
