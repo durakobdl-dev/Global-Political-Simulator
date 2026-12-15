@@ -7,7 +7,7 @@ class Party(Base):
     __tablename__ = "parties"
 
     id = Column(Integer, primary_key=True, autoincrement=True)
-    country_id = Column(String(2), ForeignKey("countries.id"), index=True, nullable=False)
+    country_id = Column(String(4), ForeignKey("countries.id"), index=True, nullable=False)
     name = Column(String(120), nullable=False)
     ideology = Column(String(40), default="centrist")
     support = Column(Float, default=0.0)       # vote share 0..1
@@ -18,7 +18,7 @@ class Election(Base):
     __tablename__ = "elections"
 
     id = Column(Integer, primary_key=True, autoincrement=True)
-    country_id = Column(String(2), ForeignKey("countries.id"), index=True, nullable=False)
+    country_id = Column(String(4), ForeignKey("countries.id"), index=True, nullable=False)
     day = Column(Integer, nullable=False, index=True)
     results = Column(JSON, default=dict)       # party name -> vote share
     winner_party_id = Column(Integer, ForeignKey("parties.id"))
@@ -28,7 +28,7 @@ class Government(Base):
     __tablename__ = "governments"
 
     id = Column(Integer, primary_key=True, autoincrement=True)
-    country_id = Column(String(2), ForeignKey("countries.id"), index=True, nullable=False)
+    country_id = Column(String(4), ForeignKey("countries.id"), index=True, nullable=False)
     type = Column(String(40), default="parliamentary")
     head_party_id = Column(Integer, ForeignKey("parties.id"), nullable=False)
     coalition_party_ids = Column(JSON, default=list)

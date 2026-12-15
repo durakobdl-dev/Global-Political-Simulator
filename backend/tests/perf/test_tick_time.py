@@ -18,7 +18,7 @@ def world_190_countries(db_session):
     """190 minimal countries with sector data so economy tick moves GDP."""
     countries = []
     for i in range(190):
-        code = f"C{i:02d}"  # 2-char ISO style IDs
+        code = f"C{i:04d}"  # 4-char safe ISO style IDs (PK widened to String(4))
         gdp = 1e11 * (1 + i * 0.05)  # spread
         c = Country(
             id=code, name=f"Country {i}",

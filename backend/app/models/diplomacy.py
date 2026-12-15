@@ -18,8 +18,8 @@ class BilateralRelation(Base):
     __table_args__ = (UniqueConstraint("a_id", "b_id"),)
 
     id = Column(Integer, primary_key=True, autoincrement=True)
-    a_id = Column(String(2), ForeignKey("countries.id"), index=True, nullable=False)
-    b_id = Column(String(2), ForeignKey("countries.id"), index=True, nullable=False)
+    a_id = Column(String(4), ForeignKey("countries.id"), index=True, nullable=False)
+    b_id = Column(String(4), ForeignKey("countries.id"), index=True, nullable=False)
     score = Column(Float, default=0.0)
     baseline = Column(Float, default=0.0)
     at_war = Column(Boolean, default=False)

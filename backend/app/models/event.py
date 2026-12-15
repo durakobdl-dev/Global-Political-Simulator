@@ -9,5 +9,5 @@ class EventLog(Base):
     day = Column(Integer, nullable=False, index=True)
     category = Column(String(40), nullable=False)
     title = Column(String(200))
-    country_id = Column(String(2))
+    country_id = Column(String(4))
     payload = Column(JSON, default=dict)

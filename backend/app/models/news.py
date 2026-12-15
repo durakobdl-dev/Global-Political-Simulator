@@ -12,7 +12,7 @@ class NewsItem(Base):
     id = Column(Integer, primary_key=True, autoincrement=True)
     day = Column(Integer, default=0, index=True)
     category = Column(String(40), default="", index=True)
-    country_id = Column(String(2), ForeignKey("countries.id"),
+    country_id = Column(String(4), ForeignKey("countries.id"),
                        nullable=True, index=True)
     event_type = Column(String(80), default="", index=True)
     title = Column(String(200), default="")

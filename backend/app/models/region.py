@@ -9,7 +9,7 @@ class Region(Base):
     )
 
     id = Column(String(24), primary_key=True)  # "{country_id}:{i}"
-    country_id = Column(String(2), ForeignKey("countries.id"), nullable=False, index=True)
+    country_id = Column(String(4), ForeignKey("countries.id"), nullable=False, index=True)
     name = Column(String(80))
     weight = Column(Float, default=0.0)  # fractions must sum to 1.0 per country
     population = Column(Integer, default=0)

@@ -5,7 +5,7 @@ from app.models.base import Base
 class Country(Base):
     __tablename__ = "countries"
 
-    id = Column(String(2), primary_key=True)  # ISO 3166-1 alpha-2
+    id = Column(String(4), primary_key=True)  # ISO 3166-1 alpha-2, widened from 2
     name = Column(String(120), nullable=False)
     iso_a3 = Column(String(3))
     population = Column(Integer, default=0)

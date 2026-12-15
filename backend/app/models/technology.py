@@ -7,7 +7,7 @@ class Technology(Base):
     __tablename__ = "technologies"
 
     id = Column(Integer, primary_key=True, autoincrement=True)
-    country_id = Column(String(2), ForeignKey("countries.id"), index=True, nullable=False)
+    country_id = Column(String(4), ForeignKey("countries.id"), index=True, nullable=False)
     name = Column(String(60), nullable=False)
     level = Column(Integer, default=0)
     research_points = Column(Float, default=0.0)

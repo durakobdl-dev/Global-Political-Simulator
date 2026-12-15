@@ -11,7 +11,7 @@ class MilitaryPower(Base):
     """
     __tablename__ = "military_powers"
 
-    id = Column(String(2), ForeignKey("countries.id"), primary_key=True)
+    id = Column(String(4), ForeignKey("countries.id"), primary_key=True)
     budget_usd = Column(Float, default=0.0)
     personnel = Column(Float, default=0.0)  # persons
     tech_index = Column(Float, default=0.0)
