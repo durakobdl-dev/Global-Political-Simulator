@@ -80,6 +80,7 @@ class GameWorld:
         day = self.time.day_index
 
         from app.services.technology.engine import tech_multiplier, invest_rd
+        from app.services.infrastructure.engine import trade_multiplier
 
         # 0) R&D investment advances tech levels (deterministic)
         for c in countries:
@@ -91,10 +92,12 @@ class GameWorld:
             if sectors:
                 c.gdp_usd = compute_gdp(c, sectors, tech_mult=tech_multiplier(self.session, c.id))
 
-        # 2) trade — symmetric flow; every country trades against the rest
+        # 2) trade — symmetric flow; every country trades against the rest,
+        # scaled by its logistics quality (infrastructure engine)
         for c in countries:
             others = [by_id[o] for o in by_id if o != c.id]
-            apply_trade(c, others, day=day)
+            apply_trade(c, others, day=day,
+                        logistics_mult=trade_multiplier(self.session, c.id))
 
         # 3) budget & debt
         for c in countries:
@@ -105,6 +108,17 @@ class GameWorld:
             for ev in update_inflation(c, day=day):
                 self._events.append(ev)
 
+        self.session.commit()
+
+    def run_infrastructure_tick(self) -> None:
+        """Yearly application: hospitals feed health_index, schools feed
+        education_index. No-op on non-year-boundary days."""
+        from app.services.infrastructure.engine import yearly_infra_tick
+
+        if self.time.day_index == 0 or self.time.day_index % 365 != 0:
+            return
+        for c in self.all_countries():
+            yearly_infra_tick(self.session, c)
         self.session.commit()
 
     def run_ecology_tick(self) -> None:

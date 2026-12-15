@@ -17,12 +17,13 @@ def _complementarity(a, b) -> float:
     return 1.0 + (0.15 if ratio < 0.2 else 0.0)
 
 
-def apply_trade(country, counterparties, tariff: float = 0.05, day: int = 0):
+def apply_trade(country, counterparties, tariff: float = 0.05, day: int = 0,
+                logistics_mult: float = 1.0):
     for other in counterparties:
         small, big = min(country, other, key=lambda c: c.gdp_usd or 0), \
                     max(country, other, key=lambda c: c.gdp_usd or 0)
         volume = (small.gdp_usd or 0.0) * TRADE_SHARE * _complementarity(country, other)
-        volume *= max(0.0, 1.0 - tariff)
+        volume *= max(0.0, 1.0 - tariff) * logistics_mult
         flow = (big, small) if (country is big) else (small, big)
         exporter, importer = flow
         exporter.trade_balance += volume
