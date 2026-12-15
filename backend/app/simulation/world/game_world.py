@@ -194,3 +194,37 @@ class GameWorld:
                 self._events.append(ev)
 
         self.session.commit()
+
+    def run_diplomacy_tick(self) -> None:
+        """Diplomacy sub-engine: per-tick mean-reversion drift plus
+        rule-based AI war declarations.
+
+        Drift runs every tick; the AI evaluates the ``"war"`` decision
+        point per country and, on ``declare_war``, mutates state only
+        through the diplomacy service (``declare_war``) and publishes
+        a GameEvent. Engine order: diplomacy+AI after politics.
+        """
+        from app.services.diplomacy.relations import drift, declare_war
+        from app.services.ai.decision_engine import AIDecisionEngine
+
+        day = self.time.day_index
+        drift(self.session)
+
+        engine = AIDecisionEngine(self, "W1")
+        for c in self.all_countries():
+            result = engine.decide(c, "war", day)
+            if result.action != "declare_war":
+                continue
+            target_id = result.payload.get("target")
+            if not target_id:
+                continue
+            declare_war(self.session, c.id, target_id, day=day)
+            ev = GameEvent(category="politics", title=f"War declared",
+                           description=f"{c.id} declared war on {target_id} on day {day}.",
+                           day=day, country_id=c.id,
+                           payload={"type": "war", "country_id": c.id,
+                                    "target_id": target_id})
+            self.bus.publish(ev)
+            self._events.append(ev)
+
+        self.session.commit()

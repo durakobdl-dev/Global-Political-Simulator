@@ -18,12 +18,19 @@ def _complementarity(a, b) -> float:
 
 
 def apply_trade(country, counterparties, tariff: float = 0.05, day: int = 0,
-                logistics_mult: float = 1.0):
+                logistics_mult: float = 1.0, session=None):
     for other in counterparties:
+        eff_tariff = tariff
+        mult = 1.0
+        if session is not None:
+            from app.services.diplomacy.relations import trade_flags, SANCTION_FACTOR
+            eff_tariff, sanctioned = trade_flags(session, country.id, other.id)
+            if sanctioned:
+                mult = SANCTION_FACTOR
         small, big = min(country, other, key=lambda c: c.gdp_usd or 0), \
                     max(country, other, key=lambda c: c.gdp_usd or 0)
         volume = (small.gdp_usd or 0.0) * TRADE_SHARE * _complementarity(country, other)
-        volume *= max(0.0, 1.0 - tariff) * logistics_mult
+        volume *= max(0.0, 1.0 - eff_tariff) * logistics_mult * mult
         flow = (big, small) if (country is big) else (small, big)
         exporter, importer = flow
         exporter.trade_balance += volume
