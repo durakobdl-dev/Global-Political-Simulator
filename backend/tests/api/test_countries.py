@@ -25,6 +25,20 @@ def test_get_country_404(client, db_session):
     assert client.get("/api/countries/ZZ").status_code == 404
 
 
+def test_sim_clock(client, db_session):
+    r = client.get("/api/sim")
+    assert r.status_code == 200
+    assert r.json() == {"day": 0, "paused": False}
+
+
+def test_sim_reflects_calendar(client, db_session):
+    from app.models.admin import get_sim_state
+    from datetime import date
+    get_sim_state(db_session).calendar_date = date(1991, 6, 1)
+    db_session.commit()
+    assert client.get("/api/sim").json()["day"] == 151
+
+
 def test_world_lists_countries(client, db_session):
     _seed(db_session, "US", name="United States")
     _seed(db_session, "FR", name="France")
@@ -39,6 +53,15 @@ def test_set_tax_rate(client, db_session):
     assert r.status_code == 200
     db_session.expire_all()
     assert db_session.get(Country, "US").tax_rate_pct == 30.0
+
+
+def test_raise_tax_without_value_adds_five(client, db_session):
+    _seed(db_session, "US", tax_rate_pct=10.0)
+    r = client.post("/api/countries/US/policy",
+                    json={"action": "set_tax_rate"})
+    assert r.status_code == 200
+    db_session.expire_all()
+    assert db_session.get(Country, "US").tax_rate_pct == 15.0
 
 
 def test_set_tax_rate_rejects_out_of_range(client, db_session):

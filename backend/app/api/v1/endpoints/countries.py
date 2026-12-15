@@ -38,6 +38,17 @@ def _card(c: Country) -> dict:
     }
 
 
+@router.get("/sim")
+def sim(db: Session = Depends(get_db)):
+    """Public world-clock status for the Dashboard header."""
+    state = get_sim_state(db)
+    from app.models.snapshot import WorldSnapshot
+    last = (db.query(WorldSnapshot.day)
+            .order_by(WorldSnapshot.day.desc()).first())
+    day = max(_day(db), last[0] if last is not None else 0)
+    return {"day": day, "paused": bool(state.paused)}
+
+
 @router.get("/world")
 def world(db: Session = Depends(get_db)):
     rows = db.query(Country).order_by(Country.id).all()
@@ -73,9 +84,13 @@ def post_policy(country_id: str, body: PolicyBody,
     day = _day(db)
 
     if action == "set_tax_rate":
-        if body.value is None or not 0 <= body.value <= 100:
+        # No value = "raise tax" (button action): +5 points, clamped at 100.
+        if body.value is None:
+            c.tax_rate_pct = min(100.0, (c.tax_rate_pct or 0.0) + 5.0)
+        elif not 0 <= body.value <= 100:
             raise HTTPException(status_code=400, detail="value must be 0..100")
-        c.tax_rate_pct = float(body.value)
+        else:
+            c.tax_rate_pct = float(body.value)
     elif action == "invest":
         if body.value is None or body.value < 0:
             raise HTTPException(status_code=400, detail="value (USD) required")
