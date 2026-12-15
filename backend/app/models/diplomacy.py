@@ -27,6 +27,8 @@ class BilateralRelation(Base):
     trade_agreement = Column(Boolean, default=False)
     sanctions = Column(Boolean, default=False)
     power_ratio = Column(Float, default=1.0)
+    # Last day a battle was resolved for this pair (military tick guard).
+    resolved_day = Column(Integer, default=0, nullable=False)
 
 
 class Alliance(Base):
