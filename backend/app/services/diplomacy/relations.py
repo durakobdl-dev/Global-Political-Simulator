@@ -70,6 +70,16 @@ def react_to_event(session, relation: BilateralRelation,
     return relation
 
 
+def drift_from_map(rel_map: dict) -> None:
+    """Mean reversion once per tick using an in-memory rel_map.
+
+    rel_map keys are canonical (a<b) tuples mapping to BilateralRelation
+    objects. This avoids a full session.query() every tick.
+    """
+    for rel in rel_map.values():
+        rel.score = _clamp(rel.score + (rel.baseline - rel.score) * 0.01)
+
+
 def drift(session) -> None:
     """Mean reversion once per tick: score += (baseline - score) * 0.01."""
     for rel in session.query(BilateralRelation).all():
@@ -95,6 +105,20 @@ def impose_sanctions(session, a_id: str, b_id: str, day: int = 0) -> BilateralRe
     rel.sanctions = True
     rel.score = _clamp(rel.score - 40.0)
     session.flush()
+    return rel
+
+
+def declare_war_from_map(rel_map: dict, a_id: str, b_id: str, day: int = 0, session=None) -> BilateralRelation:
+    """Set the at-war flag using an in-memory rel_map.
+
+    rel_map keys are canonical (a<b) tuples. This avoids a session.query()
+    every tick."""
+    aa, bb = _canonical(a_id, b_id)
+    rel = rel_map.get((aa, bb)) or rel_map.get((bb, aa))
+    if rel is None:
+        rel = BilateralRelation(a_id=aa, b_id=bb)
+        rel_map[(aa, bb)] = rel
+    react_to_event(session, rel, _WarEvent())
     return rel
 
 

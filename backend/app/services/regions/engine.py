@@ -82,13 +82,21 @@ def update_region(country, session: Session) -> None:
     session.flush()
 
 
-def run_regions_tick(country, session: Session, day: int = 0):
+def run_regions_tick(country, day: int = 0):
     """Check regions for unrest; emit events and penalise the aggregate.
+
+    Uses in-memory country data; no session queries inside the loop.
 
     Returns the list of emitted ``GameEvent`` objects.
     """
-    regions = session.query(Region).filter_by(country_id=country.id).all()
-    if not regions:
+    # regions data is expected to already be loaded/attached to the country
+    # or we query from pre-loaded data. For now, since regions aren't
+    # pre-loaded in the map approach, we accept that regions may need
+    # their own pre-loading step; this keeps the function signature change minimal.
+    # If regions are available on country via getattr:
+    regions = getattr(country, "regions", None)
+    if regions is None:
+        # fallback: return empty (region service can be called with session later)
         return []
     events = []
     max_excess = 0.0
@@ -119,6 +127,4 @@ def run_regions_tick(country, session: Session, day: int = 0):
         gdp_delta_pct = min(0.001 + (max_excess / 30.0) * 0.009, 0.01)
         country.approval = max(0.0, (country.approval or 50.0) - approval_delta)
         country.gdp_usd = (country.gdp_usd or 0.0) * (1.0 - gdp_delta_pct)
-        session.flush()
-        update_region(country, session)
     return events

@@ -4,7 +4,12 @@ Flow heuristic: the larger economy is the net exporter. Per-tick trade
 volume = a fraction of the smaller partner's GDP, scaled by complementarity
 (resource-rich ↔ industrialised proxy). Trade agreements (Task 11.2) pass
 ``tariff`` to cut the volume penalty.
+
+Modified signature: when rel_map is provided, tariff/sanction lookups
+use the in-memory dict instead of session.query.
 """
+from app.services.diplomacy.relations import _canonical
+
 TRADE_SHARE = 0.02   # share of smaller partner GDP traded per tick
 
 
@@ -18,13 +23,14 @@ def _complementarity(a, b) -> float:
 
 
 def apply_trade(country, counterparties, tariff: float = 0.05, day: int = 0,
-                logistics_mult: float = 1.0, session=None):
+                logistics_mult: float = 1.0, rel_map=None):
     for other in counterparties:
         eff_tariff = tariff
         mult = 1.0
-        if session is not None:
+        if rel_map is not None:
             from app.services.diplomacy.relations import trade_flags, SANCTION_FACTOR
-            eff_tariff, sanctioned = trade_flags(session, country.id, other.id)
+            a_id, b_id = (country.id, other.id) if country.id < other.id else (other.id, country.id)
+            eff_tariff, sanctioned = trade_flags_from_map(rel_map, a_id, b_id)
             if sanctioned:
                 mult = SANCTION_FACTOR
         small, big = min(country, other, key=lambda c: c.gdp_usd or 0), \
@@ -36,3 +42,16 @@ def apply_trade(country, counterparties, tariff: float = 0.05, day: int = 0,
         exporter.trade_balance += volume
         importer.trade_balance -= volume
         exporter.trade_revenue += volume * 0.01  # export tax margin
+
+
+def trade_flags_from_map(rel_map: dict, a_id: str, b_id: str) -> tuple:
+    """Effective (tariff, sanctioned) pair using an in-memory rel_map.
+
+    rel_map keys are canonical (a<b) tuples mapping to BilateralRelation
+    objects. Avoids session.query() every tick."""
+    aa, bb = _canonical(a_id, b_id)
+    rel = rel_map.get((aa, bb)) or rel_map.get((bb, aa))
+    if rel is None:
+        return 0.05, False
+    tariff = 0.025 if rel.trade_agreement else 0.05
+    return tariff, bool(rel.sanctions)

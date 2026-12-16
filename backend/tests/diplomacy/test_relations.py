@@ -94,17 +94,28 @@ def test_impose_sanctions_penalizes_relation_and_trade(db_session):
     b = _add_country(db_session, "RU", "Russia", gdp=1.0e12)
     db_session.flush()
 
-    from app.services.economy.trade import apply_trade
+    from app.services.diplomacy.relations import get_relation, impose_sanctions
+    from app.services.economy.trade import apply_trade, trade_flags_from_map
 
-    apply_trade(a, [b], session=db_session)
+    # First: apply trade WITHOUT rel_map (uses session)
+    apply_trade(a, [b])
     base = a.trade_balance
     assert base > 0
 
+    # Now: impose sanctions and rebuild rel_map to include updated relation
+    from app.models.diplomacy import BilateralRelation
     r = impose_sanctions(db_session, "US", "RU")
     assert r.sanctions is True
     assert r.score == -40
+    db_session.flush()
 
-    apply_trade(a, [b], session=db_session)
+    # Rebuild rel_map AFTER imposing sanctions (game_world does this at tick start)
+    all_rels = db_session.query(BilateralRelation).all()
+    rel_map = {(r.a_id, r.b_id) if r.a_id < r.b_id else (r.b_id, r.a_id): r
+               for r in all_rels}
+
+    # Second: apply trade WITH rel_map (checks sanctions)
+    apply_trade(a, [b], rel_map=rel_map)
     delta = a.trade_balance - base
     assert delta < base * 0.25  # sanctioned volume ~0.2x
 
@@ -151,7 +162,16 @@ def test_game_world_diplomacy_tick_runs_drift_and_ai_war(db_session, world):
     r.power_ratio = 0.5
     db_session.flush()
 
-    world.run_diplomacy_tick()
+    # Build rel_map/country_map for the in-memory tick
+    from app.models.country import Country
+    from app.models.diplomacy import BilateralRelation
+    all_rels = db_session.query(BilateralRelation).all()
+    rel_map = {(r.a_id, r.b_id) if r.a_id < r.b_id else (r.b_id, r.a_id): r
+               for r in all_rels}
+    all_coun = db_session.query(Country).all()
+    country_map = {c.id: c for c in all_coun}
+
+    world.run_diplomacy_tick(rel_map, country_map)
 
     r = get_relation(db_session, "RU", "PL")
     assert r.at_war is True

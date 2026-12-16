@@ -30,10 +30,13 @@ class AIDecisionEngine:
     Every ``decide`` call reseeds the RNG from (world_id, country, day),
     yielding identical decisions for the same state. Only the ``"war"``
     decision point is wired (Phase 11.3); unknown points stand by.
+
+    Uses in-memory rel_map / country_map instead of session queries.
     """
 
-    def __init__(self, world, world_id: str) -> None:
-        self._world = world
+    def __init__(self, country_map: dict, rel_map: dict, world_id: str) -> None:
+        self._country_map = country_map
+        self._rel_map = rel_map
         self._world_id = world_id
 
     def decide(self, country, point: str, day: int) -> DecisionResult:
@@ -55,19 +58,17 @@ class AIDecisionEngine:
         return DecisionResult(action=action, payload=payload, rule="war", noise=noise)
 
     def _war_rule_matches(self, country, target_id: str) -> bool:
-        from app.models.diplomacy import BilateralRelation
-
-        # Canonical order: relation stores a_id < b_id, power_ratio = b/a.
+        # Use in-memory rel_map for the relation lookup
         a_id, b_id = (country.id, target_id) if country.id < target_id else (target_id, country.id)
-        rel = (self._world.session.query(BilateralRelation)
-               .filter_by(a_id=a_id, b_id=b_id).one_or_none())
+        rel = self._rel_map.get((a_id, b_id)) or self._rel_map.get((b_id, a_id))
         if rel is None:
             return False
         # Directional ratio from this country's perspective:
-        # stored = b_id/a_id, so invert when querying country is a_id.
+        # stored power_ratio = b_id/a_id, so invert when querying country is a_id.
         power = rel.power_ratio or 1.0
         ratio = power if country.id == b_id else (1.0 / power if power != 0 else 1.0)
-        return rel.score < _SCORE_THRESHOLD and ratio > _POWER_RATIO_THRESHOLD
+        # Use score from relation; check war threshold
+        return rel.score < -70.0 and ratio > 1.3
 
     def _worst_relation_target(self, country, rng: random.Random) -> str | None:
         """Deterministic target: the worst-scored counterpart.
@@ -75,15 +76,25 @@ class AIDecisionEngine:
         The RNG draw is consumed (deterministic ordering) but only used
         for the reported ``noise`` — the target itself follows the
         boolean rule ordering with lowest-id tie-break.
+        Uses in-memory rel_map from country_map dict.
         """
         _ = rng  # determinism contract: same seed -> same noise value
-        from app.models.diplomacy import BilateralRelation
 
-        rels = (self._world.session.query(BilateralRelation)
-                .filter((BilateralRelation.a_id == country.id) |
-                        (BilateralRelation.b_id == country.id)).all())
+        # Collect all relations for this country from the in-memory map
+        rels = []
+        for key, rel in self._rel_map.items():
+            # Check if this relation involves the country
+            if key[0] == country.id or key[1] == country.id:
+                rels.append(rel)
+            # Also check reversed key
+            rev_key = (key[1], key[0])
+            if rev_key in self._rel_map:
+                rels.append(self._rel_map[rev_key])
+
         if not rels:
             return None
-        rels.sort(key=lambda r: (r.score, r.a_id if r.b_id == country.id else r.b_id))
+        # Sort by score ascending (worst first), then by ID tie-break
+        rels.sort(key=lambda r: (getattr(r, 'score', 0),
+                                 r.a_id if r.b_id == country.id else r.b_id))
         worst = rels[0]
         return worst.b_id if worst.a_id == country.id else worst.a_id
