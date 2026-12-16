@@ -21,14 +21,19 @@ def _ensure_profile(country_id: str, session: Session) -> EnergyProfile:
     return profile
 
 
-def balance_energy(session: Session, country_id: str):
+def balance_energy(session: Session, country_id: str, profile: EnergyProfile | None = None):
     """Compute energy balance for a country.
 
     Returns a list of GameEvent. On demand > capacity: a blackout event and
     price_index rises by 10% (bounded at +50% per call). No side effects on
     GDP so the economy pin stays intact.
+
+    When ``profile`` is supplied (snapshot pattern) no session.get/flush runs;
+    the caller persists the object in its tick-end batch commit.
     """
-    profile = _ensure_profile(country_id, session)
+    preloaded = profile is not None
+    if not preloaded:
+        profile = _ensure_profile(country_id, session)
     demand = profile.demand_tw or 0.0
     capacity = profile.capacity_tw or 0.0
     events = []
@@ -51,5 +56,6 @@ def balance_energy(session: Session, country_id: str):
     else:
         # slow price recovery toward baseline when in surplus
         profile.price_index = max((profile.price_index or 1.0) * 0.95, 1.0)
-    session.flush()
+    if not preloaded:
+        session.flush()
     return events

@@ -35,9 +35,16 @@ _BASE = {
 }
 
 
-def update_pollution(country, session: Session, clean_tech_level: int = 0) -> None:
-    """Grow pollution with industrial share; clean tech slows it."""
-    profile = _ensure_profile(country.id, session)
+def update_pollution(country, session: Session, clean_tech_level: int = 0,
+                     profile: Ecology | None = None) -> None:
+    """Grow pollution with industrial share; clean tech slows it.
+
+    When ``profile`` is supplied (snapshot pattern) no session.get/flush runs;
+    the caller persists it in its tick-end batch commit.
+    """
+    preloaded = profile is not None
+    if not preloaded:
+        profile = _ensure_profile(country.id, session)
     sectors = getattr(country, "sectors", None) or {}
     ind = sectors.get("industry")
     industry_share = 0.0
@@ -47,13 +54,17 @@ def update_pollution(country, session: Session, clean_tech_level: int = 0) -> No
     growth = 0.1 * (1.0 + industry_share * 2.0)
     reduction = 0.005 * max(0, clean_tech_level)
     profile.pollution = max(0.0, (profile.pollution or 0.0) + growth - reduction)
-    session.flush()
+    if not preloaded:
+        session.flush()
 
 
-def roll_disaster(world, day: int = 0, seed_base: str = ""):
+def roll_disaster(world, day: int = 0, seed_base: str = "",
+                  profile: Ecology | None = None):
     """Roll for a disaster in one country (seeded, deterministic).
 
     Returns a GameEvent or None.
+
+    When ``profile`` is supplied (snapshot pattern) no session.get/flush runs.
     """
     session = world.session
     country_id = seed_base.split(":")[-1] if ":" in seed_base else seed_base
@@ -64,7 +75,8 @@ def roll_disaster(world, day: int = 0, seed_base: str = ""):
     if country is None:
         return None
 
-    profile = _ensure_profile(country.id, session)
+    if profile is None:
+        profile = _ensure_profile(country.id, session)
     risk = profile.disaster_risk or 0.0
     if risk <= 0:
         return None

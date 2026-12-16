@@ -120,6 +120,8 @@ class GameWorld:
         from app.models.infrastructure import Infrastructure
         from app.models.region import Region
         from app.models.technology import Technology
+        from app.models.energy import EnergyProfile
+        from app.models.ecology import Ecology
         infra_map = {i.country_id: i for i in
                      self.session.query(Infrastructure).all()}
         region_map: dict = {}
@@ -128,10 +130,27 @@ class GameWorld:
         tech_map: dict = {}
         for t in self.session.query(Technology).all():
             tech_map.setdefault(t.country_id, []).append(t)
+        energy_map = {p.country_id: p for p in
+                      self.session.query(EnergyProfile).all()}
+        ecology_map = {p.country_id: p for p in
+                       self.session.query(Ecology).all()}
+        new_profiles: list = []
         for c in country_map.values():
             c.infrastructure = infra_map.get(c.id)
             c.regions = region_map.get(c.id, [])
             c.technology_domains = tech_map.get(c.id, [])
+            ep = energy_map.get(c.id)
+            if ep is None:
+                ep = EnergyProfile(country_id=c.id)
+                new_profiles.append(ep)
+            c.energy_profile = ep
+            eco = ecology_map.get(c.id)
+            if eco is None:
+                eco = Ecology(country_id=c.id)
+                new_profiles.append(eco)
+            c.ecology_profile = eco
+        if new_profiles:
+            self.session.add_all(new_profiles)
 
         # ---- Engine chain (plan Phase 2.3) ----
         # All sub-engines receive rel_map / country_map instead of session
@@ -301,26 +320,20 @@ class GameWorld:
 
         # 2) trade — symmetric flow; every country trades against the rest,
         # scaled by its logistics quality (infrastructure engine). The
-        # rel_map is used for tariff/sanction lookups.
+        # rel_map is used for tariff/sanction lookups (single canonical-key
+        # lookup inside apply_trade; counterparties stay in original order).
         for c in countries:
-            # build counterparties from rel_map (canonical pair keys)
-            counterparties = []
-            for other in countries:
-                if other.id == c.id:
-                    continue
-                # use canonical key lookup from rel_map
-                a, b = (c.id, other.id) if c.id < other.id else (other.id, c.id)
-                rel = rel_map.get((a, b)) or rel_map.get((b, a))
-                counterparties.append((other, rel))
-
             infra_profile = getattr(c, "infrastructure", None)
             logistics_mult = trade_multiplier(
                 c.id,
                 infrastructure_map=({c.id: infra_profile}
                                     if infra_profile is not None else None))
-            apply_trade(c, [o for o, _ in counterparties], day=day,
-                        logistics_mult=logistics_mult,
-                        rel_map=rel_map)
+            apply_trade(
+                c,
+                [o for o in countries if o is not c],
+                day=day,
+                logistics_mult=logistics_mult,
+                rel_map=rel_map)
 
         # 3) budget & debt
         for c in countries:
@@ -338,7 +351,8 @@ class GameWorld:
 
         day = self.time.day_index
         for c in country_map.values():
-            for ev in balance_energy(self.session, c.id):
+            for ev in balance_energy(self.session, c.id,
+                                     profile=getattr(c, "energy_profile", None)):
                 ev.day = day
                 self.bus.publish(ev)
                 self._events.append(ev)
@@ -415,10 +429,12 @@ class GameWorld:
                 if getattr(dom, "name", None) == "energy":
                     clean_level = dom.level or 0
                     break
-            update_pollution(c, self.session, clean_tech_level=clean_level)
+            update_pollution(c, self.session, clean_tech_level=clean_level,
+                             profile=getattr(c, "ecology_profile", None))
 
         for c in countries:
-            ev = roll_disaster(self, day=day, seed_base=f"W1:{c.id}")
+            ev = roll_disaster(self, day=day, seed_base=f"W1:{c.id}",
+                               profile=getattr(c, "ecology_profile", None))
             if ev is not None:
                 self.bus.publish(ev)
                 self._events.append(ev)
@@ -487,6 +503,7 @@ class GameWorld:
         from app.services.military.conflicts import resolve_conflict
 
         day = self.time.day_index
+        resolved_any = False
         # Use in-memory rel_map: iterate over all canonical pairs
         # sorted by key to maintain deterministic ordering
         for key in sorted(rel_map.keys()):
@@ -495,6 +512,7 @@ class GameWorld:
                 continue
             if (rel.resolved_day or 0) > day - WAR_RESOLUTION_COOLDOWN_DAYS:
                 continue
+            resolved_any = True
             # canonical (a<b) pair: a is attacker, b is defender
             att, def_ = key[0], key[1]
             outcome = resolve_conflict(self, att, def_, day=day, seed="W1")
@@ -511,4 +529,7 @@ class GameWorld:
             self.bus.publish(ev)
             self._events.append(ev)
 
-        self.session.commit()
+        # Only persist when a battle actually happened this tick; the
+        # run_tick() commit at tick end covers the no-change case.
+        if resolved_any:
+            self.session.commit()

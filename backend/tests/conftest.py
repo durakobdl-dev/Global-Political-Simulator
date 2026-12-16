@@ -26,7 +26,10 @@ def db_session():
         poolclass=StaticPool,  # one connection, reused by every session
     )
     Base.metadata.create_all(bind=engine)
-    session = sessionmaker(bind=engine)()
+    # Match production SessionLocal (app/database/db.py): after the tick's
+    # commit() the 190 Country rows stay loaded instead of expiring, so the
+    # next tick's batch load doesn't re-fetch everything (perf gate).
+    session = sessionmaker(bind=engine, expire_on_commit=False)()
     yield session
     session.close()
 
