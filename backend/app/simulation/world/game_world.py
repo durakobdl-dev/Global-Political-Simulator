@@ -112,7 +112,26 @@ class GameWorld:
                        for r in all_rels}
 
         all_coun = self.session.query(Country).all()
-        country_map = {c.id: c for c in all_coun}
+        country_map = {c.id: self._init_transient_country(c) for c in all_coun}
+
+        # Batched pre-load of engine side-objects; engines read them via
+        # the plain attributes on the Country instance (no ORM lookups in
+        # hot loops).
+        from app.models.infrastructure import Infrastructure
+        from app.models.region import Region
+        from app.models.technology import Technology
+        infra_map = {i.country_id: i for i in
+                     self.session.query(Infrastructure).all()}
+        region_map: dict = {}
+        for rg in self.session.query(Region).all():
+            region_map.setdefault(rg.country_id, []).append(rg)
+        tech_map: dict = {}
+        for t in self.session.query(Technology).all():
+            tech_map.setdefault(t.country_id, []).append(t)
+        for c in country_map.values():
+            c.infrastructure = infra_map.get(c.id)
+            c.regions = region_map.get(c.id, [])
+            c.technology_domains = tech_map.get(c.id, [])
 
         # ---- Engine chain (plan Phase 2.3) ----
         # All sub-engines receive rel_map / country_map instead of session
@@ -163,7 +182,7 @@ class GameWorld:
             date=self.time.current_date,
             payload={
                 "start_date": self.time.start_date.isoformat(),
-                "countries": [self._country_payload(c) for c in self.all_countries()],
+                "countries": [self._country_payload(c) for c in country_map.values()],
             },
         )
         self.session.merge(row)
@@ -294,8 +313,13 @@ class GameWorld:
                 rel = rel_map.get((a, b)) or rel_map.get((b, a))
                 counterparties.append((other, rel))
 
+            infra_profile = getattr(c, "infrastructure", None)
+            logistics_mult = trade_multiplier(
+                c.id,
+                infrastructure_map=({c.id: infra_profile}
+                                    if infra_profile is not None else None))
             apply_trade(c, [o for o, _ in counterparties], day=day,
-                        logistics_mult=trade_multiplier(c.id),
+                        logistics_mult=logistics_mult,
                         rel_map=rel_map)
 
         # 3) budget & debt
@@ -314,7 +338,7 @@ class GameWorld:
 
         day = self.time.day_index
         for c in country_map.values():
-            for ev in balance_energy(c.id):
+            for ev in balance_energy(self.session, c.id):
                 ev.day = day
                 self.bus.publish(ev)
                 self._events.append(ev)
@@ -337,10 +361,10 @@ class GameWorld:
 
         countries = list(country_map.values())
         for c in countries:
-            election = run_election(country_map, c, day=day)
+            election = run_election(self.session, c, day=day)
             if election is None:
                 continue
-            form_government(country_map, c, election)
+            form_government(self.session, c, election)
             ev = GameEvent(category="politics", title=f"Election in {c.id}",
                            description=f"Election held in {c.name} on day {day}.",
                            day=day, country_id=c.id,
@@ -354,7 +378,7 @@ class GameWorld:
             gov = getattr(c, "government", None)
             if gov is None:
                 continue
-            result = confidence_vote(country_map, c, gov)
+            result = confidence_vote(self.session, c, gov)
             if result.resigned:
                 ev = GameEvent(category="politics", title=f"Government falls in {c.id}",
                                description=f"{c.name} government lost confidence vote.",
@@ -371,7 +395,7 @@ class GameWorld:
         if self.time.day_index == 0 or self.time.day_index % 365 != 0:
             return
         for c in country_map.values():
-            yearly_infra_tick(c.id)
+            yearly_infra_tick(c)
 
     def run_ecology_tick(self, rel_map: dict, country_map: dict) -> None:
         """Pollution growth + seeded disaster rolls for every country.
@@ -380,17 +404,18 @@ class GameWorld:
         Disaster events are published to the bus and queued for draining.
         Uses in-memory country_map instead of session.query.
         """
-        from app.models.technology import Technology
-
         countries = list(country_map.values())
         day = self.time.day_index
 
         for c in countries:
+            # Clean-tech level: energy domain of the country's pre-loaded
+            # technology domains (no ORM lookup in the hot loop).
             clean_level = 0
-            tech = Technology  # placeholder — will be read from country attributes or tech map
-            # In in-memory mode, clean_level can be read from country's tech attributes
-            # that were pre-loaded. For now, skip ORM lookup and use default 0.
-            update_pollution(c)
+            for dom in getattr(c, "technology_domains", []) or []:
+                if getattr(dom, "name", None) == "energy":
+                    clean_level = dom.level or 0
+                    break
+            update_pollution(c, self.session, clean_tech_level=clean_level)
 
         for c in countries:
             ev = roll_disaster(self, day=day, seed_base=f"W1:{c.id}")
@@ -468,7 +493,7 @@ class GameWorld:
             rel = rel_map[key]
             if not getattr(rel, 'at_war', False):
                 continue
-            if (rel.resolved_day or 0) > day - 7:
+            if (rel.resolved_day or 0) > day - WAR_RESOLUTION_COOLDOWN_DAYS:
                 continue
             # canonical (a<b) pair: a is attacker, b is defender
             att, def_ = key[0], key[1]

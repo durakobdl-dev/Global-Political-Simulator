@@ -43,8 +43,7 @@ def test_365_days_bounds(db_session, twenty_countries):
     world = GameWorld.from_session(db_session, start_date=date(1991, 1, 1))
     initial_gdps = {c.id: c.gdp_usd for c in twenty_countries}
     for _ in range(365):
-        world.time.advance_days(1)
-        world.run_economy_tick()
+        world.run_tick()
     for c in twenty_countries:
         db_session.refresh(c)
         assert c.gdp_usd > 0, f"{c.id} gdp non-positive"

@@ -40,8 +40,13 @@ def test_region_unrest_penalizes_country(db_session):
     region = db_session.query(Region).filter_by(country_id=country.id).first()
     region.unrest = 85
     db_session.commit()
-    events = run_regions_tick(country, db_session)
+    country.regions = (
+        db_session.query(Region).filter_by(country_id=country.id).all()
+    )
+    events = run_regions_tick(country, day=0)
     assert any(e.category == "regions" and e.payload.get("type") == "unrest" for e in events)
+    db_session.add(country)
+    db_session.commit()
     db_session.refresh(country)
     assert country.approval < 50
 
@@ -51,7 +56,11 @@ def test_region_unrest_below_threshold_no_event(db_session):
     country.approval = 60.0
     allocate_regions(country, db_session)
     db_session.commit()
-    events = run_regions_tick(country, db_session)
+    country.regions = (
+        db_session.query(Region).filter_by(country_id=country.id).all()
+    )
+    events = run_regions_tick(country, day=0)
     assert not any(e.payload.get("type") == "unrest" for e in events)
+    db_session.commit()
     db_session.refresh(country)
     assert country.approval == 60.0

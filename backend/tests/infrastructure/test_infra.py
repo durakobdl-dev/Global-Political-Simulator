@@ -41,11 +41,12 @@ def test_trade_multiplier_logistics(db_session):
     db_session.add(Country(id="JP", name="Japan", gdp_usd=3e12))
     db_session.commit()
     # baseline: no infra -> 1.0
-    assert trade_multiplier(db_session, "JP") == 1.0
+    assert trade_multiplier("JP", infrastructure_map=None) == 1.0
     for _ in range(50):
         invest_infra(db_session, "JP", "logistics", 1e10)
-    assert db_session.get(Infrastructure, "JP").logistics > 0
-    assert trade_multiplier(db_session, "JP") > 1.0
+    infra = db_session.get(Infrastructure, "JP")
+    assert infra.logistics > 0
+    assert trade_multiplier("JP", infrastructure_map={"JP": infra}) > 1.0
 
 
 def test_yearly_tick_feeds_health_education(db_session):
@@ -60,7 +61,8 @@ def test_yearly_tick_feeds_health_education(db_session):
         invest_infra(db_session, "FR", "hospitals", 1e10)
         invest_infra(db_session, "FR", "schools", 1e10)
     country = db_session.get(Country, "FR")
-    yearly_infra_tick(db_session, country)
+    country.infrastructure = db_session.get(Infrastructure, "FR")
+    yearly_infra_tick(country)
     assert country.health_index > 50.0
     assert country.education_index > 50.0
     # bounded 0..100

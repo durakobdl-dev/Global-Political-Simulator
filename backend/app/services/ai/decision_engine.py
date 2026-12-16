@@ -68,7 +68,7 @@ class AIDecisionEngine:
         power = rel.power_ratio or 1.0
         ratio = power if country.id == b_id else (1.0 / power if power != 0 else 1.0)
         # Use score from relation; check war threshold
-        return rel.score < -70.0 and ratio > 1.3
+        return rel.score < _SCORE_THRESHOLD and ratio > _POWER_RATIO_THRESHOLD
 
     def _worst_relation_target(self, country, rng: random.Random) -> str | None:
         """Deterministic target: the worst-scored counterpart.

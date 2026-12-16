@@ -13,8 +13,9 @@ def test_30_tick_debt_bound(db_session):
     db_session.add(us)
     db_session.commit()
     world = GameWorld.from_session(db_session)
+    country_map = {"US": world.get("US")}
     for _ in range(30):
-        world.run_economy_tick()
+        world.run_economy_tick({}, country_map)
         c = world.get("US")
         assert math.isfinite(c.public_debt_usd)
         assert c.public_debt_usd < 5 * c.gdp_usd
