@@ -11,7 +11,7 @@ from app.models.ecology import Ecology
 from app.models.infrastructure import Infrastructure
 from app.models.politics import Party, Election, Government
 from app.models.diplomacy import BilateralRelation, Alliance
-from app.models.military import MilitaryPower
+from app.models.military import MilitaryPower, Front
 from app.models.news import NewsItem
 from app.models.admin import SimState
 
@@ -20,7 +20,7 @@ __all__ = [
     "EnergyProfile", "Ecology", "Infrastructure",
     "Party", "Election", "Government",
     "BilateralRelation", "Alliance",
-    "MilitaryPower",
+    "MilitaryPower", "Front",
     "NewsItem",
     "SimState",
 ]
