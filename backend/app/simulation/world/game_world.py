@@ -142,6 +142,31 @@ class GameWorld:
                         for n in _BASELINE_DOMAINS]
                 self.session.add_all(rows)
                 tech_map[cid] = rows
+        # Military power rows: lazily created from the country's GDP
+        # (budget 5% of GDP, personnel GDP/250k), refreshed on each year
+        # boundary so armies grow with the economy. Personnel is seed-only
+        # (recruit cycle, not a daily figure).
+        from app.models.military import MilitaryPower
+        power_map = {p.id: p for p in self.session.query(MilitaryPower).all()}
+        yearly = (self.time.day_index % 365) == 0
+        new_powers: list = []
+        for cid, c in country_map.items():
+            gdp = c.gdp_usd or 0.0
+            p = power_map.get(cid)
+            if p is None:
+                p = MilitaryPower(id=cid)
+                p.budget_usd = 0.05 * gdp
+                p.personnel = gdp / 250_000.0
+                p.tech_index = 0.0
+                new_powers.append(p)
+                power_map[cid] = p
+            elif yearly:
+                p.budget_usd = 0.05 * gdp
+                p.tech_index = next(
+                    ((t.level or 0.0) for t in tech_map.get(cid, [])
+                     if t.name == "industry"), 0.0)
+        if new_powers:
+            self.session.add_all(new_powers)
         energy_map = {p.country_id: p for p in
                       self.session.query(EnergyProfile).all()}
         ecology_map = {p.country_id: p for p in
