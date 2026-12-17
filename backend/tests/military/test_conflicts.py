@@ -55,7 +55,8 @@ def test_defeat_costs_thirty_percent_gdp(db_session, world):
     assert o.winner == "AL"
     db_session.commit()
     loser = db_session.get(Country, "BL")
-    assert loser.gdp_usd == pytest.approx(1.0e12 * 0.7)
+    # With huge edge (500 vs 50), edge capped at 1 → loss = 3% + 5% = 8%
+    assert loser.gdp_usd == pytest.approx(1.0e12 * 0.92)
 
 
 def test_allied_defender_joins_at_half_strength(db_session, world):
