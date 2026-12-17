@@ -107,28 +107,70 @@
   sim_2010.py, test_import.py x2, backend/backend/, fixtures_with_remap.py)
   удалены — все были untracked, в git их и не было.
 
+## Сделано 2026-12-17 — задача 1 завершена (секторы в сид-данных)
+- Архитектурное решение утверждено: sectors — настоящая колонка у Country
+  (JSON-формат {name: {output_base, productivity}}), миграция
+  alembic/versions/add_sectors_column.py (add_sectors_column, поверх
+  add_pk_widen_to_string4), применена к dev data/gps.db.
+- Тип SectorJSON (TypeDecorator over JSON) в app/models/country.py: в Python
+  у Country.sectors всегда Sector-инстансы, в БД — plain dict; round-trip
+  через process_bind_param / process_result_value. Country.__init__
+  нормализует dict-сектора из JSON-пейлоадов (sim-скрипт и т.п.).
+- load_seed.py записывает sectors через колонку; game_world.py
+  _init_transient_country оставлен как safeguard (только trade_*).
+- Регенерация data/historical/countries_1991.json: 190 стран, секторы по
+  утверждённому правилу (3 сектора, доли от gdp_per_capita: <15k 70/15/15,
+  15k–30k 30/30/40, ≥30k 10/30/60, services = остаток, без RNG).
+  Тесты: tests/seed/test_build_seed.py + test_seed_validation.py
+  (test_load_seed_normalizes_sectors, test_sectors_survive_commit_and_refetch
+  — REGRESSION-тест на исходный баг «потеря атрибутов после commit+get»;
+  слёзы monkeypatch-объекта и DEBUG-скрипты _diag_sectors*.py удалены).
+- tech_mult НЕ статичен: run_tick предсоздаёт базовые Technology-домены
+  (industry/services/agriculture/energy) для стран без строк — invest_rd
+  двигает уровни, tech_multiplier реально влияет на GDP.
+- Гейты: полный стенд 119 passed, перф-гейт 30 тиков за 6.75с (< 10с),
+  симуляция 2010 (12 мес, 365 тиков): GDP УЖЕ ДВИГАЕТСЯ (US 6.396T -> 9.594T,
+  +50% — потолок tech cap 1.5x), approval всё ещё 50.0 (задача 3), долг в
+  минус (задача 2) — ожидаемо, они дальше по списку.
+
+## Сделано 2026-12-17 — задачи 2 и 3 завершены
+- Задача 2 (казна, вариант А): долг не ниже 0. update_budget_debt
+  (app/services/economy/budget.py): surplus сначала гасит долг; остаток над
+  полным погашением -> новая колонка reserves_usd (миграция
+  add_reserves_column.py, server_default 0.0), а не компаунд в минус.
+  Deterministic, порядок вычислений сохранён (deficit -> austerity ->
+  interest -> floor). Тесты: tests/economy/test_budget.py (+4: floor,
+  surplus<debt, 30-тик детерминизм, дефицит растит долг).
+- Задача 3 (approval 30-70 детерминированно): approval_for(political_system,
+  corruption_index) в build_seed_1991.py — базовый approval по политстрой
+  (разброс) + коррупционный штраф, клам 30-70, без RNG. Сид-страны больше
+  не сидят все на 50.0. Тесты: tests/seed/test_build_seed.py (+4: bands,
+  spread, corruption penalty, determinism).
+- game_world.py: _SNAPSHOT_FIELDS дополнен reserves_usd (колонка, которую
+  двигает бюджетный движок).
+- Итог симуляции 2010 (12 мес): approval range 38.0-60.0 (был 50.0-50.0),
+  Debt/GDP 0%..0% (долг не уходит в минус), GDP движется. Полный стенд
+  127 passed; перф-гейт (см. ниже).
+
 ## Следующий этап — задачи (даны владельцем, 16.12.2026)
-1. **Секторы в сид-данных для динамики GDP**: у countries_1991.json нет поля
-   sectors -> compute_gdp пропускается, GDP всех стран статичен всю симуляцию.
-   Завести в сиде набор секторов (доли/объёмы) для каждой из 190 стран,
-   чтобы экономика двигала ВВП. (Самый простой вариант по умолчанию:
-   процедурно сгенерировать сектора из gdp_usd/population с фиксированным
-   seed'ом — без ручной правки данных.)
-2. **Модель профицита казны**: при налогах выше фиксированных 14% ВВП
-   (WAGE_BILL 0.10 + DEFENSE 0.02 + SUBSIDY 0.02) бюджет в вечном профиците,
-   долг уходит в минус; 1%/день процент компаундит артефакт. Варианты:
-   A) ПОТОЛОК: долг не ниже 0 (surplus гасит долг, дальше в резерв) —
-      самый простой, рекомендация по умолчанию;
-   B) ЭЛАСТИЧНЫЕ РАСХОДЫ: доли расходов зависят от страны (безработица,
-      education_index, military) — профицит исчезает сам;
-   C) симметричный интерес: отрицательный долг = госрезерв, проценты
-      платятся «народу», т.е. interest с отрицательным знаком;
-   D) комбо A+C. При правке — только через тест (TDD), детерминизм
-   (порядок вычислений) сохранять.
-3. **Разброс стартового approval**: в seed все 50.0 -> approval заморожен на
-   всю симуляцию (выборы требуют партий, партий нет). Завернуть сид:
-   approval по странам в диапазоне (например, 30-70, детерминированно
-   от political_system/corruption_index), чтобы политика двигалась.
+1. ~~**Секторы в сид-данных для динамики GDP**~~ — сделано 17.12 (см. выше):
+   колонка sectors (JSON + SectorJSON), миграция, сид с секторами по
+   gdp_per_capita, tech-mult движется через базовые Technology-домены.
+2. ~~**Модель профицита казны**~~ — сделано 17.12 (вариант А): долг не ниже
+   0, surplus -> резерв (reserves_usd). См. «Сделано 2026-12-17 — задачи 2 и 3».
+3. ~~**Разброс стартового approval**~~ — сделано 17.12: approval_for() сид
+   approval 30-70 детерминированно от political_system/corruption_index.
+4. **Калибровка скорости роста GDP (даны владельцем, 17.12)**: сейчас США
+   растут ~50%/год (US 6.396T -> 9.594T за 365 тиков симуляции) — слишком
+   быстро. Реалистичный ориентир: 2–5%/год для развитых стран, до 10–15%
+   для развивающихся. Проверить, как часто применяется tech_mult (invest_rd
+   каждый тик, multiplier = 1 + 0.02*sum(levels) c cap 1.5 — cap даёт
+   именно ~+50% за год) и привести годовой прирост к этим масштабам
+   (скорее всего, через темп роста tech levels / rd_share, не меняя боевую
+   логику).
+5. **Дополнить вывод sim-скрипта (tools/sim_2010_12m.py, 17.12)**: в
+   отчёт добавить строки Reserves (суммарно по всем странам и топ-5 по
+   reserves_usd) и медиану approval (вместо/вдобавок к min-max диапазону).
 
 ## Запуск тестов — ВАЖНО
 - Только: venv\Scripts\python.exe -m pytest tests -q --deselect tests/perf/test_tick_time.py

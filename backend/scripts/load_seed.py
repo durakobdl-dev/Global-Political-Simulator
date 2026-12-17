@@ -10,6 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from app.database.db import SessionLocal  # noqa: E402
 from app.models.country import Country  # noqa: E402
+from app.services.economy.gdp import sectors_from_payload  # noqa: E402
 
 SEED_PATH = Path(__file__).resolve().parents[1] / "data" / "historical" / "countries_1991.json"
 
@@ -37,12 +38,17 @@ def load_seed(session, seed: dict) -> int:
     validate_seed(seed)
     count = 0
     for cid, rec in seed.items():
+        payload = {k: v for k, v in rec.items() if k != "sectors"}
         existing = session.get(Country, cid)
         if existing is None:
-            session.add(Country(**rec))
+            country = Country(**payload)
         else:
-            for k, v in rec.items():
+            for k, v in payload.items():
                 setattr(existing, k, v)
+            country = existing
+        country.sectors = sectors_from_payload(rec.get("sectors") or {})
+        if country is not existing:
+            session.add(country)
         count += 1
     session.commit()
     return count

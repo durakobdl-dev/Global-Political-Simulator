@@ -8,6 +8,20 @@
     "gdp_per_capita_usd": 25280.632411067192,
     "gov_budget_usd": 1279200000000.0,
     "public_debt_usd": 3198000000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 1918800000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 1918800000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 2558400000000.0,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 4.2,
     "unemployment_pct": 6.7,
     "political_system": "presidential",
@@ -17,7 +31,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 48.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -47,6 +61,20 @@
     "gdp_per_capita_usd": 346.95652173913044,
     "gov_budget_usd": 79800000000.0,
     "public_debt_usd": 199500000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 279300000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 59850000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 59850000000.00002,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 3.0,
     "unemployment_pct": 2.3,
     "political_system": "socialist",
@@ -56,7 +84,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 40.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -86,6 +114,20 @@
     "gdp_per_capita_usd": 27967.47967479675,
     "gov_budget_usd": 688000000000.0,
     "public_debt_usd": 1720000000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 1032000000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 1032000000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 1376000000000.0,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 3.3,
     "unemployment_pct": 2.1,
     "political_system": "parliamentary",
@@ -95,7 +137,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -125,6 +167,20 @@
     "gdp_per_capita_usd": 25316.45569620253,
     "gov_budget_usd": 400000000000.0,
     "public_debt_usd": 1000000000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 600000000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 600000000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 799999999999.9999,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 3.6,
     "unemployment_pct": 6.7,
     "political_system": "parliamentary",
@@ -134,7 +190,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -164,6 +220,20 @@
     "gdp_per_capita_usd": 23157.894736842107,
     "gov_budget_usd": 264000000000.0,
     "public_debt_usd": 660000000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 396000000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 396000000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 527999999999.99994,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 3.2,
     "unemployment_pct": 9.5,
     "political_system": "presidential",
@@ -173,7 +243,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 48.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -203,6 +273,20 @@
     "gdp_per_capita_usd": 18070.175438596492,
     "gov_budget_usd": 206000000000.0,
     "public_debt_usd": 515000000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 309000000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 309000000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 411999999999.99994,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 5.9,
     "unemployment_pct": 8.8,
     "political_system": "parliamentary",
@@ -212,7 +296,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -242,6 +326,20 @@
     "gdp_per_capita_usd": 21228.070175438595,
     "gov_budget_usd": 242000000000.0,
     "public_debt_usd": 605000000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 363000000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 363000000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 483999999999.99994,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 6.4,
     "unemployment_pct": 10.5,
     "political_system": "parliamentary",
@@ -251,7 +349,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -281,6 +379,20 @@
     "gdp_per_capita_usd": 1756.7567567567567,
     "gov_budget_usd": 52000000000.0,
     "public_debt_usd": 130000000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 182000000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 39000000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 39000000000.000015,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 20.0,
     "unemployment_pct": 10.0,
     "political_system": "presidential",
@@ -290,7 +402,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 48.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -320,6 +432,20 @@
     "gdp_per_capita_usd": 329.54545454545456,
     "gov_budget_usd": 58000000000.0,
     "public_debt_usd": 145000000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 203000000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 43500000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 43500000000.000015,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 13.9,
     "unemployment_pct": 6.0,
     "political_system": "parliamentary",
@@ -329,7 +455,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -359,6 +485,20 @@
     "gdp_per_capita_usd": 2549.0196078431372,
     "gov_budget_usd": 78000000000.0,
     "public_debt_usd": 195000000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 272999999999.99997,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 58500000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 58500000000.00002,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 440.0,
     "unemployment_pct": 10.0,
     "political_system": "presidential",
@@ -368,7 +508,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 48.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -398,6 +538,20 @@
     "gdp_per_capita_usd": 20740.74074074074,
     "gov_budget_usd": 112000000000.0,
     "public_debt_usd": 280000000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 168000000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 168000000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 223999999999.99997,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 5.6,
     "unemployment_pct": 10.3,
     "political_system": "parliamentary",
@@ -407,7 +561,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -437,6 +591,20 @@
     "gdp_per_capita_usd": 6976.7441860465115,
     "gov_budget_usd": 60000000000.0,
     "public_debt_usd": 150000000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 210000000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 45000000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 45000000000.000015,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 9.7,
     "unemployment_pct": 2.4,
     "political_system": "presidential",
@@ -446,7 +614,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 48.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -476,6 +644,20 @@
     "gdp_per_capita_usd": 14615.384615384615,
     "gov_budget_usd": 114000000000.0,
     "public_debt_usd": 285000000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 399000000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 85500000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 85500000000.00003,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 5.9,
     "unemployment_pct": 16.0,
     "political_system": "parliamentary",
@@ -485,7 +667,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -515,6 +697,20 @@
     "gdp_per_capita_usd": 18235.29411764706,
     "gov_budget_usd": 62000000000.0,
     "public_debt_usd": 155000000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 93000000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 93000000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 123999999999.99998,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 3.3,
     "unemployment_pct": 10.6,
     "political_system": "parliamentary",
@@ -524,7 +720,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -554,6 +750,20 @@
     "gdp_per_capita_usd": 3529.4117647058824,
     "gov_budget_usd": 60000000000.0,
     "public_debt_usd": 150000000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 210000000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 45000000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 45000000000.000015,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 18.8,
     "unemployment_pct": 3.0,
     "political_system": "presidential",
@@ -563,7 +773,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 48.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -593,6 +803,20 @@
     "gdp_per_capita_usd": 652.1739130434783,
     "gov_budget_usd": 24000000000.0,
     "public_debt_usd": 60000000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 84000000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 18000000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 18000000000.000008,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 9.4,
     "unemployment_pct": 2.5,
     "political_system": "presidential",
@@ -602,7 +826,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 48.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -632,6 +856,20 @@
     "gdp_per_capita_usd": 20666.666666666668,
     "gov_budget_usd": 62000000000.0,
     "public_debt_usd": 155000000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 93000000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 93000000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 123999999999.99998,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 3.2,
     "unemployment_pct": 7.0,
     "political_system": "parliamentary",
@@ -641,7 +879,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -671,6 +909,20 @@
     "gdp_per_capita_usd": 2280.7017543859647,
     "gov_budget_usd": 26000000000.0,
     "public_debt_usd": 65000000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 91000000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 19500000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 19500000000.000008,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 66.0,
     "unemployment_pct": 8.0,
     "political_system": "parliamentary",
@@ -680,7 +932,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -710,6 +962,20 @@
     "gdp_per_capita_usd": 7058.823529411765,
     "gov_budget_usd": 24000000000.0,
     "public_debt_usd": 60000000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 84000000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 18000000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 18000000000.000008,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 4.8,
     "unemployment_pct": 4.0,
     "political_system": "monarchy",
@@ -719,7 +985,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 60.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -749,6 +1015,20 @@
     "gdp_per_capita_usd": 36764.705882352944,
     "gov_budget_usd": 50000000000.0,
     "public_debt_usd": 125000000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 25000000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 75000000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 150000000000.00003,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 5.9,
     "unemployment_pct": 1.0,
     "political_system": "parliamentary",
@@ -758,7 +1038,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -788,6 +1068,20 @@
     "gdp_per_capita_usd": 29069.767441860466,
     "gov_budget_usd": 50000000000.0,
     "public_debt_usd": 125000000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 75000000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 75000000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 99999999999.99998,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 9.3,
     "unemployment_pct": 3.0,
     "political_system": "parliamentary",
@@ -797,7 +1091,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -827,6 +1121,20 @@
     "gdp_per_capita_usd": 2210.5263157894738,
     "gov_budget_usd": 16800000000.0,
     "public_debt_usd": 42000000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 58800000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 12600000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 12600000000.000004,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 70.0,
     "unemployment_pct": 11.0,
     "political_system": "parliamentary",
@@ -836,7 +1144,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -866,6 +1174,20 @@
     "gdp_per_capita_usd": 24000.0,
     "gov_budget_usd": 48000000000.0,
     "public_debt_usd": 120000000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 72000000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 72000000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 95999999999.99998,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 3.2,
     "unemployment_pct": 8.0,
     "political_system": "parliamentary",
@@ -875,7 +1197,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -905,6 +1227,20 @@
     "gdp_per_capita_usd": 2424.242424242424,
     "gov_budget_usd": 16000000000.0,
     "public_debt_usd": 40000000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 56000000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 12000000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 12000000000.000004,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 84.0,
     "unemployment_pct": 6.0,
     "political_system": "presidential",
@@ -914,7 +1250,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 48.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -944,6 +1280,20 @@
     "gdp_per_capita_usd": 1607.142857142857,
     "gov_budget_usd": 18000000000.0,
     "public_debt_usd": 45000000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 62999999999.99999,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 13500000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 13500000000.000004,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 5.7,
     "unemployment_pct": 3.0,
     "political_system": "parliamentary",
@@ -953,7 +1303,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -983,6 +1333,20 @@
     "gdp_per_capita_usd": 28571.428571428572,
     "gov_budget_usd": 24000000000.0,
     "public_debt_usd": 60000000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 36000000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 36000000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 47999999999.99999,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 3.4,
     "unemployment_pct": 5.5,
     "political_system": "parliamentary",
@@ -992,7 +1356,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -1022,6 +1386,20 @@
     "gdp_per_capita_usd": 23076.923076923078,
     "gov_budget_usd": 36000000000.0,
     "public_debt_usd": 90000000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 54000000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 54000000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 72000000000.0,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 3.3,
     "unemployment_pct": 5.0,
     "political_system": "parliamentary",
@@ -1031,7 +1409,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -1061,6 +1439,20 @@
     "gdp_per_capita_usd": 2631.5789473684213,
     "gov_budget_usd": 20000000000.0,
     "public_debt_usd": 50000000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 70000000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 15000000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 15000000000.000006,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 15.0,
     "unemployment_pct": 40.0,
     "political_system": "parliamentary",
@@ -1070,7 +1462,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -1100,6 +1492,20 @@
     "gdp_per_capita_usd": 27450.980392156864,
     "gov_budget_usd": 28000000000.0,
     "public_debt_usd": 70000000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 42000000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 42000000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 55999999999.99999,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 2.4,
     "unemployment_pct": 9.5,
     "political_system": "parliamentary",
@@ -1109,7 +1515,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -1139,6 +1545,20 @@
     "gdp_per_capita_usd": 26000.0,
     "gov_budget_usd": 26000000000.0,
     "public_debt_usd": 65000000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 39000000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 39000000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 51999999999.99999,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 4.1,
     "unemployment_pct": 6.0,
     "political_system": "parliamentary",
@@ -1148,7 +1568,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -1178,6 +1598,20 @@
     "gdp_per_capita_usd": 9000.0,
     "gov_budget_usd": 18000000000.0,
     "public_debt_usd": 45000000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 62999999999.99999,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 13500000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 13500000000.000004,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 19.5,
     "unemployment_pct": 7.7,
     "political_system": "parliamentary",
@@ -1187,7 +1621,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -1217,6 +1651,20 @@
     "gdp_per_capita_usd": 9000.0,
     "gov_budget_usd": 18000000000.0,
     "public_debt_usd": 45000000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 62999999999.99999,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 13500000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 13500000000.000004,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 11.4,
     "unemployment_pct": 5.0,
     "political_system": "parliamentary",
@@ -1226,7 +1674,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -1256,6 +1704,20 @@
     "gdp_per_capita_usd": 14285.714285714286,
     "gov_budget_usd": 10000000000.0,
     "public_debt_usd": 25000000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 35000000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 7500000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 7500000000.000003,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 3.2,
     "unemployment_pct": 14.0,
     "political_system": "parliamentary",
@@ -1265,7 +1727,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -1295,6 +1757,20 @@
     "gdp_per_capita_usd": 14705.882352941177,
     "gov_budget_usd": 10000000000.0,
     "public_debt_usd": 25000000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 35000000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 7500000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 7500000000.000003,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 2.6,
     "unemployment_pct": 11.0,
     "political_system": "parliamentary",
@@ -1304,7 +1780,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -1334,6 +1810,20 @@
     "gdp_per_capita_usd": 10784.313725490196,
     "gov_budget_usd": 11000000000.0,
     "public_debt_usd": 27500000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 38500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 8250000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 8250000000.000003,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 18.0,
     "unemployment_pct": 11.0,
     "political_system": "parliamentary",
@@ -1343,7 +1833,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -1373,6 +1863,20 @@
     "gdp_per_capita_usd": 740.7407407407408,
     "gov_budget_usd": 8000000000.0,
     "public_debt_usd": 20000000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 28000000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 6000000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 6000000000.000002,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 19.0,
     "unemployment_pct": 8.0,
     "political_system": "presidential",
@@ -1382,7 +1886,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 48.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -1412,6 +1916,20 @@
     "gdp_per_capita_usd": 350.87719298245617,
     "gov_budget_usd": 8000000000.0,
     "public_debt_usd": 20000000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 28000000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 6000000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 6000000000.000002,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 12.0,
     "unemployment_pct": 5.0,
     "political_system": "parliamentary",
@@ -1421,7 +1939,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -1451,6 +1969,20 @@
     "gdp_per_capita_usd": 714.2857142857143,
     "gov_budget_usd": 9000000000.0,
     "public_debt_usd": 22500000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 31499999999.999996,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 6750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 6750000000.000002,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 18.7,
     "unemployment_pct": 10.0,
     "political_system": "presidential",
@@ -1460,7 +1992,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 48.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -1490,6 +2022,20 @@
     "gdp_per_capita_usd": 205.88235294117646,
     "gov_budget_usd": 2800000000.0,
     "public_debt_usd": 7000000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 9800000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 2100000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 2100000000.0000007,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 67.0,
     "unemployment_pct": 12.0,
     "political_system": "socialist",
@@ -1499,7 +2045,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 40.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -1529,6 +2075,20 @@
     "gdp_per_capita_usd": 1754.3859649122808,
     "gov_budget_usd": 20000000000.0,
     "public_debt_usd": 50000000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 70000000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 15000000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 15000000000.000006,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 20.0,
     "unemployment_pct": 12.0,
     "political_system": "theocratic",
@@ -1538,7 +2098,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 52.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -1568,6 +2128,20 @@
     "gdp_per_capita_usd": 1388.888888888889,
     "gov_budget_usd": 5000000000.0,
     "public_debt_usd": 12500000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 17500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 3750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 3750000000.0000014,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 25.0,
     "unemployment_pct": 30.0,
     "political_system": "presidential",
@@ -1577,7 +2151,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 48.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -1607,6 +2181,20 @@
     "gdp_per_capita_usd": 315.7894736842105,
     "gov_budget_usd": 6000000000.0,
     "public_debt_usd": 15000000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 21000000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 4500000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 4500000000.000002,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 13.0,
     "unemployment_pct": 5.0,
     "political_system": "presidential",
@@ -1616,7 +2204,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 48.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -1646,6 +2234,20 @@
     "gdp_per_capita_usd": 117.6470588235294,
     "gov_budget_usd": 1200000000.0,
     "public_debt_usd": 3000000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 4199999999.9999995,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 900000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 900000000.0000004,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 8.0,
     "unemployment_pct": 20.0,
     "political_system": "socialist",
@@ -1655,7 +2257,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 40.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -1685,6 +2287,20 @@
     "gdp_per_capita_usd": 980.3921568627451,
     "gov_budget_usd": 10000000000.0,
     "public_debt_usd": 25000000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 35000000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 7500000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 7500000000.000003,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 90.0,
     "unemployment_pct": 5.0,
     "political_system": "parliamentary",
@@ -1694,7 +2310,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -1724,6 +2340,20 @@
     "gdp_per_capita_usd": 1304.3478260869565,
     "gov_budget_usd": 6000000000.0,
     "public_debt_usd": 15000000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 21000000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 4500000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 4500000000.000002,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 220.0,
     "unemployment_pct": 8.0,
     "political_system": "parliamentary",
@@ -1733,7 +2363,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -1763,6 +2393,20 @@
     "gdp_per_capita_usd": 3500.0,
     "gov_budget_usd": 7000000000.0,
     "public_debt_usd": 17500000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 24500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 5250000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 5250000000.000002,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 56.0,
     "unemployment_pct": 4.0,
     "political_system": "parliamentary",
@@ -1772,7 +2416,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -1802,6 +2446,20 @@
     "gdp_per_capita_usd": 3500.0,
     "gov_budget_usd": 7000000000.0,
     "public_debt_usd": 17500000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 24500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 5250000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 5250000000.000002,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 35.0,
     "unemployment_pct": 12.0,
     "political_system": "parliamentary",
@@ -1811,7 +2469,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -1841,6 +2499,20 @@
     "gdp_per_capita_usd": 2264.1509433962265,
     "gov_budget_usd": 2400000000.0,
     "public_debt_usd": 6000000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 8399999999.999999,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 1800000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 1800000000.0000007,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 61.0,
     "unemployment_pct": 11.0,
     "political_system": "parliamentary",
@@ -1850,7 +2522,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -1880,6 +2552,20 @@
     "gdp_per_capita_usd": 1333.3333333333333,
     "gov_budget_usd": 2400000000.0,
     "public_debt_usd": 6000000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 8399999999.999999,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 1800000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 1800000000.0000007,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 334.0,
     "unemployment_pct": 11.0,
     "political_system": "parliamentary",
@@ -1889,7 +2575,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -1919,6 +2605,20 @@
     "gdp_per_capita_usd": 3191.4893617021276,
     "gov_budget_usd": 3000000000.0,
     "public_debt_usd": 7500000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 10500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 2250000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 2250000000.000001,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 120.0,
     "unemployment_pct": 15.0,
     "political_system": "parliamentary",
@@ -1928,7 +2628,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -1958,6 +2658,20 @@
     "gdp_per_capita_usd": 1530.6122448979593,
     "gov_budget_usd": 3000000000.0,
     "public_debt_usd": 7500000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 10500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 2250000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 2250000000.000001,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 115.0,
     "unemployment_pct": 25.0,
     "political_system": "parliamentary",
@@ -1967,7 +2681,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -1997,6 +2711,20 @@
     "gdp_per_capita_usd": 1250.0,
     "gov_budget_usd": 4000000000.0,
     "public_debt_usd": 10000000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 14000000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 3000000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 3000000000.000001,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 18.0,
     "unemployment_pct": 5.0,
     "political_system": "presidential",
@@ -2006,7 +2734,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 48.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -2036,6 +2764,20 @@
     "gdp_per_capita_usd": 571.4285714285714,
     "gov_budget_usd": 2400000000.0,
     "public_debt_usd": 6000000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 8399999999.999999,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 1800000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 1800000000.0000007,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 200.0,
     "unemployment_pct": 5.0,
     "political_system": "presidential",
@@ -2045,7 +2787,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 48.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -2075,6 +2817,20 @@
     "gdp_per_capita_usd": 2500.0,
     "gov_budget_usd": 10000000000.0,
     "public_debt_usd": 25000000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 35000000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 7500000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 7500000000.000003,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 34.0,
     "unemployment_pct": 9.0,
     "political_system": "presidential",
@@ -2084,7 +2840,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 48.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -2114,6 +2870,20 @@
     "gdp_per_capita_usd": 2692.3076923076924,
     "gov_budget_usd": 7000000000.0,
     "public_debt_usd": 17500000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 24500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 5250000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 5250000000.000002,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 18.7,
     "unemployment_pct": 5.0,
     "political_system": "presidential",
@@ -2123,7 +2893,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 48.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -2153,6 +2923,20 @@
     "gdp_per_capita_usd": 1363.6363636363637,
     "gov_budget_usd": 9000000000.0,
     "public_debt_usd": 22500000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 31499999999.999996,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 6750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 6750000000.000002,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 32.0,
     "unemployment_pct": 10.0,
     "political_system": "presidential",
@@ -2162,7 +2946,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 48.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -2192,6 +2976,20 @@
     "gdp_per_capita_usd": 1363.6363636363637,
     "gov_budget_usd": 6000000000.0,
     "public_debt_usd": 15000000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 21000000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 4500000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 4500000000.000002,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 409.0,
     "unemployment_pct": 8.0,
     "political_system": "presidential",
@@ -2201,7 +2999,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 48.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -2231,6 +3029,20 @@
     "gdp_per_capita_usd": 1415.0943396226414,
     "gov_budget_usd": 3000000000.0,
     "public_debt_usd": 7500000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 10500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 2250000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 2250000000.000001,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 0.0,
     "unemployment_pct": 5.0,
     "political_system": "socialist",
@@ -2240,7 +3052,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 40.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -2270,6 +3082,20 @@
     "gdp_per_capita_usd": 360.0,
     "gov_budget_usd": 1800000000.0,
     "public_debt_usd": 4500000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 6300000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 1350000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 1350000000.0000005,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 20.0,
     "unemployment_pct": 15.0,
     "political_system": "presidential",
@@ -2279,7 +3105,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 48.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -2309,6 +3135,20 @@
     "gdp_per_capita_usd": 400.0,
     "gov_budget_usd": 1200000000.0,
     "public_debt_usd": 3000000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 4199999999.9999995,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 900000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 900000000.0000004,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 18.0,
     "unemployment_pct": 10.0,
     "political_system": "parliamentary",
@@ -2318,7 +3158,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -2348,6 +3188,20 @@
     "gdp_per_capita_usd": 200.0,
     "gov_budget_usd": 1000000000.0,
     "public_debt_usd": 2500000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 25.0,
     "unemployment_pct": 5.0,
     "political_system": "socialist",
@@ -2357,7 +3211,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 40.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -2387,6 +3241,20 @@
     "gdp_per_capita_usd": 235.2941176470588,
     "gov_budget_usd": 800000000.0,
     "public_debt_usd": 2000000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 2800000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 600000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 600000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 18.0,
     "unemployment_pct": 5.0,
     "political_system": "presidential",
@@ -2396,7 +3264,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 48.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -2426,6 +3294,20 @@
     "gdp_per_capita_usd": 600.0,
     "gov_budget_usd": 1200000000.0,
     "public_debt_usd": 3000000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 4199999999.9999995,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 900000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 900000000.0000004,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 25.0,
     "unemployment_pct": 20.0,
     "political_system": "presidential",
@@ -2435,7 +3317,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 48.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -2465,6 +3347,20 @@
     "gdp_per_capita_usd": 1200.0,
     "gov_budget_usd": 6000000000.0,
     "public_debt_usd": 15000000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 21000000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 4500000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 4500000000.000002,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 7.0,
     "unemployment_pct": 15.0,
     "political_system": "monarchy",
@@ -2474,7 +3370,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 60.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -2504,6 +3400,20 @@
     "gdp_per_capita_usd": 1153.8461538461538,
     "gov_budget_usd": 6000000000.0,
     "public_debt_usd": 15000000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 21000000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 4500000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 4500000000.000002,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 20.0,
     "unemployment_pct": 25.0,
     "political_system": "presidential",
@@ -2513,7 +3423,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 48.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -2543,6 +3453,20 @@
     "gdp_per_capita_usd": 1445.7831325301204,
     "gov_budget_usd": 2400000000.0,
     "public_debt_usd": 6000000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 8399999999.999999,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 1800000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 1800000000.0000007,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 8.0,
     "unemployment_pct": 15.0,
     "political_system": "presidential",
@@ -2552,7 +3476,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 48.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -2582,6 +3506,20 @@
     "gdp_per_capita_usd": 1000.0,
     "gov_budget_usd": 2400000000.0,
     "public_debt_usd": 6000000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 8399999999.999999,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 1800000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 1800000000.0000007,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 15.0,
     "unemployment_pct": 10.0,
     "political_system": "presidential",
@@ -2591,7 +3529,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 48.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -2621,6 +3559,20 @@
     "gdp_per_capita_usd": 1470.5882352941176,
     "gov_budget_usd": 1000000000.0,
     "public_debt_usd": 2500000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 8.0,
     "unemployment_pct": 15.0,
     "political_system": "monarchy",
@@ -2630,7 +3582,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 60.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -2660,6 +3612,20 @@
     "gdp_per_capita_usd": 1714.2857142857142,
     "gov_budget_usd": 1200000000.0,
     "public_debt_usd": 3000000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 4199999999.9999995,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 900000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 900000000.0000004,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 8.0,
     "unemployment_pct": 10.0,
     "political_system": "parliamentary",
@@ -2669,7 +3635,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -2699,6 +3665,20 @@
     "gdp_per_capita_usd": 20000.0,
     "gov_budget_usd": 6000000000.0,
     "public_debt_usd": 15000000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 9000000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 9000000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 11999999999.999998,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 4.0,
     "unemployment_pct": 2.0,
     "political_system": "monarchy",
@@ -2708,7 +3688,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 60.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -2738,6 +3718,20 @@
     "gdp_per_capita_usd": 21052.63157894737,
     "gov_budget_usd": 8000000000.0,
     "public_debt_usd": 20000000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 12000000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 12000000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 15999999999.999998,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 4.0,
     "unemployment_pct": 1.0,
     "political_system": "monarchy",
@@ -2747,7 +3741,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 60.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -2777,6 +3771,20 @@
     "gdp_per_capita_usd": 15000.0,
     "gov_budget_usd": 1200000000.0,
     "public_debt_usd": 3000000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 1800000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 1800000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 2400000000.0,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 3.0,
     "unemployment_pct": 1.0,
     "political_system": "monarchy",
@@ -2786,7 +3794,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 60.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -2816,6 +3824,20 @@
     "gdp_per_capita_usd": 6666.666666666667,
     "gov_budget_usd": 2000000000.0,
     "public_debt_usd": 5000000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 7000000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 1500000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 1500000000.0000005,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 3.0,
     "unemployment_pct": 3.0,
     "political_system": "monarchy",
@@ -2825,7 +3847,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 60.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -2855,6 +3877,20 @@
     "gdp_per_capita_usd": 8000.0,
     "gov_budget_usd": 800000000.0,
     "public_debt_usd": 2000000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 2800000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 600000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 600000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 2.0,
     "unemployment_pct": 3.0,
     "political_system": "monarchy",
@@ -2864,7 +3900,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 60.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -2894,6 +3930,20 @@
     "gdp_per_capita_usd": 500.0,
     "gov_budget_usd": 1200000000.0,
     "public_debt_usd": 3000000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 4199999999.9999995,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 900000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 900000000.0000004,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 30.0,
     "unemployment_pct": 25.0,
     "political_system": "presidential",
@@ -2903,7 +3953,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 48.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -2933,6 +3983,20 @@
     "gdp_per_capita_usd": 470.5882352941176,
     "gov_budget_usd": 1600000000.0,
     "public_debt_usd": 4000000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 5600000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 1200000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 1200000000.0000005,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 12.0,
     "unemployment_pct": 14.0,
     "political_system": "presidential",
@@ -2942,7 +4006,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 48.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -2972,6 +4036,20 @@
     "gdp_per_capita_usd": 357.14285714285717,
     "gov_budget_usd": 3000000000.0,
     "public_debt_usd": 7500000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 10500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 2250000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 2250000000.000001,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 20.0,
     "unemployment_pct": 5.0,
     "political_system": "military",
@@ -2981,7 +4059,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 38.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -3011,6 +4089,20 @@
     "gdp_per_capita_usd": 227.27272727272728,
     "gov_budget_usd": 5000000000.0,
     "public_debt_usd": 12500000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 17500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 3750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 3750000000.0000014,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 8.0,
     "unemployment_pct": 3.0,
     "political_system": "parliamentary",
@@ -3020,7 +4112,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -3050,6 +4142,20 @@
     "gdp_per_capita_usd": 157.89473684210526,
     "gov_budget_usd": 600000000.0,
     "public_debt_usd": 1500000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 2099999999.9999998,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 450000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 450000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 12.0,
     "unemployment_pct": 5.0,
     "political_system": "monarchy",
@@ -3059,7 +4165,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 60.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -3089,6 +4195,20 @@
     "gdp_per_capita_usd": 750.0,
     "gov_budget_usd": 3000000000.0,
     "public_debt_usd": 7500000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 10500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 2250000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 2250000000.000001,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 0.0,
     "unemployment_pct": 5.0,
     "political_system": "socialist",
@@ -3098,7 +4218,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 40.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -3128,6 +4248,20 @@
     "gdp_per_capita_usd": 8500.0,
     "gov_budget_usd": 34000000000.0,
     "public_debt_usd": 85000000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 119000000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 25500000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 25500000000.000008,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 3.6,
     "unemployment_pct": 1.5,
     "political_system": "presidential",
@@ -3137,7 +4271,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 48.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -3167,6 +4301,20 @@
     "gdp_per_capita_usd": 13793.103448275862,
     "gov_budget_usd": 16000000000.0,
     "public_debt_usd": 40000000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 56000000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 12000000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 12000000000.000004,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 11.0,
     "unemployment_pct": 2.0,
     "political_system": "special_admin",
@@ -3176,7 +4324,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 58.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -3206,6 +4354,20 @@
     "gdp_per_capita_usd": 11666.666666666666,
     "gov_budget_usd": 7000000000.0,
     "public_debt_usd": 17500000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 24500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 5250000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 5250000000.000002,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 3.4,
     "unemployment_pct": 2.0,
     "political_system": "parliamentary",
@@ -3215,7 +4377,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -3245,6 +4407,20 @@
     "gdp_per_capita_usd": 2500.0,
     "gov_budget_usd": 9000000000.0,
     "public_debt_usd": 22500000000.0,
+    "sectors": {
+      "agriculture": {
+        "output_base": 31499999999.999996,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 6750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 6750000000.000002,
+        "productivity": 1.0
+      }
+    },
     "inflation_pct": 4.5,
     "unemployment_pct": 3.0,
     "political_system": "parliamentary",
@@ -3254,7 +4430,7 @@
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.4,
@@ -3289,11 +4465,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -3328,11 +4518,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -3367,11 +4571,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -3406,11 +4624,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -3445,11 +4677,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -3484,11 +4730,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -3523,11 +4783,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -3562,11 +4836,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -3601,11 +4889,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -3640,11 +4942,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -3679,11 +4995,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -3718,11 +5048,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -3757,11 +5101,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -3796,11 +5154,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -3835,11 +5207,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -3874,11 +5260,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -3913,11 +5313,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -3952,11 +5366,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -3991,11 +5419,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -4030,11 +5472,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -4069,11 +5525,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -4108,11 +5578,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -4147,11 +5631,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -4186,11 +5684,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -4225,11 +5737,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -4264,11 +5790,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -4303,11 +5843,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -4342,11 +5896,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -4381,11 +5949,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -4420,11 +6002,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -4459,11 +6055,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -4498,11 +6108,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -4537,11 +6161,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -4576,11 +6214,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -4615,11 +6267,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -4654,11 +6320,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -4693,11 +6373,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -4732,11 +6426,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -4771,11 +6479,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -4810,11 +6532,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -4849,11 +6585,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -4888,11 +6638,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -4927,11 +6691,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -4966,11 +6744,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -5005,11 +6797,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -5044,11 +6850,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -5083,11 +6903,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -5122,11 +6956,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -5161,11 +7009,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -5200,11 +7062,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -5239,11 +7115,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -5278,11 +7168,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -5317,11 +7221,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -5356,11 +7274,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -5395,11 +7327,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -5434,11 +7380,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -5473,11 +7433,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -5512,11 +7486,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -5551,11 +7539,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -5590,11 +7592,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -5629,11 +7645,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -5668,11 +7698,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -5707,11 +7751,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -5746,11 +7804,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -5785,11 +7857,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -5824,11 +7910,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -5863,11 +7963,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -5902,11 +8016,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -5941,11 +8069,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -5980,11 +8122,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -6019,11 +8175,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -6058,11 +8228,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -6097,11 +8281,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -6136,11 +8334,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -6175,11 +8387,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -6214,11 +8440,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -6253,11 +8493,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -6292,11 +8546,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -6331,11 +8599,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -6370,11 +8652,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -6409,11 +8705,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -6448,11 +8758,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -6487,11 +8811,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -6526,11 +8864,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -6565,11 +8917,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -6604,11 +8970,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -6643,11 +9023,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -6682,11 +9076,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -6721,11 +9129,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -6760,11 +9182,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -6799,11 +9235,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -6838,11 +9288,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -6877,11 +9341,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -6916,11 +9394,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -6955,11 +9447,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -6994,11 +9500,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -7033,11 +9553,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -7072,11 +9606,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -7111,11 +9659,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -7150,11 +9712,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -7189,11 +9765,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -7228,11 +9818,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -7267,11 +9871,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -7306,11 +9924,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -7345,11 +9977,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,
@@ -7384,11 +10030,25 @@
     "political_system": "parliamentary",
     "currency_code": "XXX",
     "capital": "Capital",
+    "sectors": {
+      "agriculture": {
+        "output_base": 3500000000.0,
+        "productivity": 1.0
+      },
+      "industry": {
+        "output_base": 750000000.0,
+        "productivity": 1.0
+      },
+      "services": {
+        "output_base": 750000000.0000002,
+        "productivity": 1.0
+      }
+    },
     "food_index": 50.0,
     "health_index": 50.0,
     "education_index": 50.0,
     "corruption_index": 50.0,
-    "approval": 50.0,
+    "approval": 55.0,
     "tax_rate_pct": 25.0,
     "rd_share": 0.02,
     "confidence_level": 0.3,

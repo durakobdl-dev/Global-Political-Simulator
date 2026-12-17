@@ -5,6 +5,11 @@ defense + subsidies. A deficit adds to ``public_debt``; interest accrues
 at ``INTEREST_PCT`` of debt. Debt-to-GDP > 90% triggers deterministic
 austerity that caps the deficit at zero so the debt stays bounded
 (``debt < 5 * GDP`` across 30 ticks, the Task 5.2 pin).
+
+Вариант А (debt floor): the debt never goes below 0. A surplus first
+pays the debt down; any excess above full paydown accumulates in
+``reserves_usd`` instead of compounding a negative debt (which the
+old 1%/day interest used to snowball into the −38.5x artifact).
 """
 INTEREST_PCT = 0.01          # daily accrual, 1% of outstanding debt
 AUSTERITY_DEBT_GDP = 0.90   # trigger threshold
@@ -30,7 +35,13 @@ def update_budget_debt(country) -> float:
         deficit = min(deficit, AUSTERITY_CAP * gdp)
 
     interest = (country.public_debt_usd or 0.0) * INTEREST_PCT
-    country.public_debt_usd = (country.public_debt_usd or 0.0) + deficit + interest
+    raw = (country.public_debt_usd or 0.0) + deficit + interest
+    if raw >= 0.0:
+        country.public_debt_usd = raw
+    else:
+        # Вариант А: floor debt at 0; surplus above paydown → reserves.
+        country.reserves_usd = (country.reserves_usd or 0.0) + (-raw)
+        country.public_debt_usd = 0.0
     # reset the trade revenue bucket for the next tick
     country.trade_revenue = 0.0
     return deficit

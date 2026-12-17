@@ -1,5 +1,21 @@
 from app.models.country import Country
-from app.services.economy.gdp import Sector, compute_gdp
+from app.services.economy.gdp import Sector, compute_gdp, sectors_from_payload
+
+
+def test_sectors_from_payload_dict_values():
+    sectors = sectors_from_payload({
+        "industry": {"output_base": 1.0e12, "productivity": 1.2},
+        "services": {"output_base": 4.0e12},
+    })
+    assert sectors["industry"] == Sector(output_base=1.0e12, productivity=1.2)
+    assert sectors["services"] == Sector(output_base=4.0e12, productivity=1.0)
+
+
+def test_sectors_from_payload_passes_sector_instances():
+    s = Sector(output_base=5.0)
+    assert sectors_from_payload({"x": s})["x"] is s
+    assert sectors_from_payload(None) == {}
+    assert sectors_from_payload({}) == {}
 
 
 def test_gdp_formula(db_session):

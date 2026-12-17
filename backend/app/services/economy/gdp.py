@@ -19,3 +19,21 @@ def compute_gdp(country, sectors: dict, tech_mult: float = 1.0) -> float:
 
 def gdp_per_capita(country, gdp: float) -> float:
     return gdp / country.population if country.population else 0.0
+
+
+def sectors_from_payload(payload):
+    """Normalize a sectors mapping to {name: Sector}.
+
+    Values may already be Sector instances or plain dicts
+    (autosave/seed JSON format: {output_base, productivity}).
+    """
+    out = {}
+    for name, s in (payload or {}).items():
+        if isinstance(s, Sector):
+            out[name] = s
+        else:
+            out[name] = Sector(
+                output_base=s["output_base"],
+                productivity=s.get("productivity", 1.0),
+            )
+    return out

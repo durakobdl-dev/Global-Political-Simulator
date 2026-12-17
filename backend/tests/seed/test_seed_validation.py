@@ -52,3 +52,44 @@ def test_load_populates_countries(db_session, seed):
     assert db_session.query(Country).count() >= 190
     us = db_session.get(Country, "US")
     assert 6.2e12 <= us.gdp_usd <= 6.6e12
+
+
+def test_seed_records_have_sectors_covering_gdp(seed):
+    """Every record carries sectors whose base output sums to its gdp_usd,
+    so the tick's compute_gdp keeps the 1991 GDP intact at start."""
+    from app.services.economy.gdp import sectors_from_payload
+    for rec in seed.values():
+        sectors = rec.get("sectors")
+        assert sectors, f"{rec['id']} has no sectors"
+        total = sum(s.output_base * s.productivity for s in sectors_from_payload(sectors).values())
+        assert total == pytest.approx(rec["gdp_usd"], rel=1e-9), rec["id"]
+
+
+def test_load_seed_normalizes_sectors(db_session, seed):
+    """load_seed writes sectors as Sector instances; after commit +
+    expire + re-fetch the column's result-processor turns the JSON back
+    into Sector objects (the regression the original in-memory attr bug
+    was named after)."""
+    from app.services.economy.gdp import Sector
+
+    load_seed(db_session, seed)
+    # Force a re-fetch so the DB -> Python conversion path is exercised.
+    db_session.expire_all()
+    us = db_session.get(Country, "US")
+    assert set(us.sectors) == {"agriculture", "industry", "services"}
+    assert isinstance(us.sectors["services"], Sector), \
+        "fetched Country has sectors as Sector instances"
+
+
+def test_sectors_survive_commit_and_refetch(db_session, seed):
+    """Original bug: sectors were an in-memory attr, so commit() +
+    session.get() lost them (AttributeError / empty dict). As a real
+    column they must survive the round trip."""
+    from app.services.economy.gdp import Sector
+
+    load_seed(db_session, seed)
+    db_session.commit()
+    db_session.expire_all()
+    us = db_session.get(Country, "US")
+    assert us.sectors, "US sectors were lost after commit + re-fetch"
+    assert isinstance(us.sectors["industry"], Sector)

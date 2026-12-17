@@ -101,6 +101,54 @@ MAJOR = [
 MAJOR = [r for r in MAJOR if r[1] is not None]
 
 
+def sectors_for_gdp(gdp_usd: float, population) -> dict:
+    """Deterministic 3-sector split of a country's 1991 GDP.
+
+    Weights depend on gdp_per_capita band so the economy mix tracks
+    development level; services is the remainder, so the weighted sum
+    of output_base * productivity equals gdp_usd exactly (at seed time
+    the tick's compute_gdp keeps GDP unchanged).
+    """
+    gdp_pp = (gdp_usd / population) if population else 0.0
+    if gdp_pp >= 30_000:      # rich: service-led
+        w = {"agriculture": 0.10, "industry": 0.30}
+    elif gdp_pp >= 15_000:    # middle: balanced
+        w = {"agriculture": 0.30, "industry": 0.30}
+    else:                     # poor: agriculture-led
+        w = {"agriculture": 0.70, "industry": 0.15}
+    w["services"] = 1.0 - w["agriculture"] - w["industry"]
+    return {
+        name: {"output_base": gdp_usd * share, "productivity": 1.0}
+        for name, share in w.items()
+    }
+
+
+# Base approval by political system (задача 3: детерминированный разброс
+# в 30-70, чтобы политика двигалась — в старом сиде все 50.0).
+_APPROVAL_BASE = {
+    "parliamentary": 55.0,
+    "presidential": 48.0,
+    "socialist": 40.0,
+    "monarchy": 60.0,
+    "theocratic": 52.0,
+    "military": 38.0,
+    "special_admin": 58.0,
+}
+_APPROVAL_CORRUPTION_K = 0.2  # (50 - corruption_index) * k, clamped to 30-70
+
+
+def approval_for(political_system: str, corruption_index: float) -> float:
+    """Deterministic starting approval in [30, 70].
+
+    Base from the political system (a spread so elections/drift have
+    room to move), shifted by corruption (clean countries higher),
+    clamped to the approved 30-70 band. No RNG.
+    """
+    base = _APPROVAL_BASE.get(str(political_system or "").lower(), 50.0)
+    value = base + (50.0 - (corruption_index or 50.0)) * _APPROVAL_CORRUPTION_K
+    return max(30.0, min(70.0, value))
+
+
 def build():
     seed = {}
     for (cid, name, iso3, pop, gdp, infl, unemp, psys, ccur, cap, conf) in MAJOR:
@@ -115,10 +163,11 @@ def build():
             "gdp_per_capita_usd": (gdp / pop) if (pop and gdp) else 0.0,
             "gov_budget_usd": gdp * 0.2 if gdp else 0.0,
             "public_debt_usd": gdp * 0.5 if gdp else 0.0,
+            "sectors": sectors_for_gdp(gdp, pop) if gdp else {},
             "inflation_pct": infl, "unemployment_pct": unemp,
             "political_system": psys, "currency_code": ccur, "capital": cap,
             "food_index": 50.0, "health_index": 50.0, "education_index": 50.0,
-            "corruption_index": 50.0, "approval": 50.0,
+            "corruption_index": 50.0, "approval": approval_for(psys, 50.0),
             "tax_rate_pct": 25.0, "rd_share": 0.02,
             "confidence_level": conf,
             "data_source": src,
@@ -167,8 +216,10 @@ def build():
             "inflation_pct": 10.0, "unemployment_pct": 8.0,
             "political_system": "parliamentary", "currency_code": "XXX",
             "capital": "Capital",
+            "sectors": sectors_for_gdp(gdp, pop),
             "food_index": 50.0, "health_index": 50.0, "education_index": 50.0,
-            "corruption_index": 50.0, "approval": 50.0,
+            "corruption_index": 50.0,
+            "approval": approval_for("parliamentary", 50.0),
             "tax_rate_pct": 25.0, "rd_share": 0.02,
             "confidence_level": 0.3,
             "data_source": {},

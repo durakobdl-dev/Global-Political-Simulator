@@ -29,11 +29,12 @@ class TickReport:
     events: list = field(default_factory=list)
 
 
-# Country columns persisted in autosave payloads. ``sectors`` is a plain
-# (non-column) dict on the model, so it is serialized separately below.
+# Country columns persisted in autosave payloads. ``sectors`` holds
+# Sector instances in Python (SectorJSON column), so it is serialized
+# separately below as plain dicts.
 _SNAPSHOT_FIELDS = (
     "id", "name", "iso_a3", "population", "gdp_usd", "gdp_per_capita_usd",
-    "gov_budget_usd", "public_debt_usd", "inflation_pct",
+    "gov_budget_usd", "public_debt_usd", "reserves_usd", "inflation_pct",
     "unemployment_pct", "political_system", "currency_code", "capital",
     "food_index", "health_index", "education_index", "corruption_index",
     "approval", "tax_rate_pct", "rd_share", "confidence_level",
@@ -130,6 +131,17 @@ class GameWorld:
         tech_map: dict = {}
         for t in self.session.query(Technology).all():
             tech_map.setdefault(t.country_id, []).append(t)
+        # Countries with no Technology rows get deterministic baseline
+        # domains so R&D (invest_rd) and tech_multiplier can move;
+        # persists on the tick-end batch commit, so created once.
+        _BASELINE_DOMAINS = ("industry", "services", "agriculture", "energy")
+        for cid in country_map:
+            if cid not in tech_map:
+                rows = [Technology(country_id=cid, name=n, level=0,
+                                    research_points=0.0)
+                        for n in _BASELINE_DOMAINS]
+                self.session.add_all(rows)
+                tech_map[cid] = rows
         energy_map = {p.country_id: p for p in
                       self.session.query(EnergyProfile).all()}
         ecology_map = {p.country_id: p for p in
@@ -213,14 +225,13 @@ class GameWorld:
         """Populate the plain (non-column) Country attributes.
 
         SQLAlchemy skips ``Country.__init__`` for rows loaded from the
-        DB, so ``sectors``/``trade_*`` would be missing (the trade
-        engine reads them every tick).
+        DB, so the transient ``trade_*`` attrs would be missing (the trade
+        engine reads them every tick). ``sectors`` is now a real column
+        (SectorJSON), so it survives the load on its own.
         """
         if c is None:
             return c
         plain = getattr(c, "__dict__", {})
-        if "sectors" not in plain:
-            c.sectors = {}
         if "trade_balance" not in plain:
             c.trade_balance = 0.0
         if "trade_revenue" not in plain:
