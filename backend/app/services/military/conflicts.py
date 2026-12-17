@@ -17,8 +17,14 @@ from app.models.diplomacy import BilateralRelation
 from app.models.military import MilitaryPower
 
 NOISE_RANGE = 0.1
-OCCUPATION_GDP_LOSS = 0.3
 ALLY_JOIN_FACTOR = 0.5
+
+# Battle loss formula constants (Phase 12):
+# loser loses: BASE_LOSS + EDGE_K * min(edge, 1) of GDP
+# winner loses: WINNER_LOSS of GDP (flat, regardless of edge)
+BASE_LOSS = 0.03   # 3% base loss for loser
+EDGE_K = 0.05      # edge coefficient (5%)
+WINNER_LOSS = 0.01 # flat 1% GDP loss for winner per battle
 
 
 @dataclass(frozen=True)
@@ -28,6 +34,7 @@ class ConflictOutcome:
     att_effective: float
     def_effective: float
     day: int
+    losers_loss_frac: float
 
 
 def strength(power: MilitaryPower | None) -> float:
@@ -66,11 +73,16 @@ def set_power(world, country_id: str, budget: float,
 
 def resolve_conflict(world, att: str, def_: str, day: int,
                      seed: str = "W1") -> ConflictOutcome:
-    """Settle one battle. Mutates state: the loser loses 30% of GDP.
+    """Settle one battle. Mutates state: loser loses GDP per progressive formula.
 
-    Allied defenders (Phase 11 ``allies`` flag) join the defender side
-    at ``ALLY_JOIN_FACTOR`` of their strength. Winner ties go to the
-    defender. Fully deterministic for a given (att, def_, day, seed).
+    The winner is the side with higher effective strength (jittered noise
+    in [-10%, +10%]). The loser loses:
+        loss_frac = BASE_LOSS + EDGE_K * min(edge, 1)
+    where edge = (S_win / S_lose) - 1  (>= 0).
+    The winner always loses a flat WINNER_LOSS GDP per battle regardless
+    of edge. Allied defenders (Phase 11 ``allies`` flag) join the
+    defender side at 0.5x their strength. Deterministic for a given
+    (att, def_, day, seed).
     """
     if att == def_:
         raise ValueError("a country cannot attack itself")
@@ -97,10 +109,33 @@ def resolve_conflict(world, att: str, def_: str, day: int,
 
     winner = att if att_eff > def_eff else def_
     loser = def_ if winner == att else att
+
+    # --- compute losses ---
+    # loser: progressive loss based on edge
+    att_lose = _side_strength(session, att)
+    def_lose = _side_strength(session, def_)
+    if winner == att:
+        # att won, def_ lost
+        S_win, S_lose = att_lose, def_lose
+    else:
+        # def_ won, att lost
+        S_win, S_lose = def_lose, att_lose
+
+    edge = (S_win / S_lose - 1.0) if S_lose > 0 else 1.0
+    edge = max(0.0, min(edge, 1.0))  # clamp to [0, 1]
+    loss_frac = BASE_LOSS + EDGE_K * edge
+
     c = session.get(Country, loser)
     if c is not None:
-        c.gdp_usd = (c.gdp_usd or 0.0) * (1.0 - OCCUPATION_GDP_LOSS)
+        c.gdp_usd = (c.gdp_usd or 0.0) * (1.0 - loss_frac)
+
+    # winner: always flat 1% GDP loss per battle
+    cw = session.get(Country, winner)
+    if cw is not None:
+        cw.gdp_usd = (cw.gdp_usd or 0.0) * (1.0 - WINNER_LOSS)
+
     session.flush()
 
     return ConflictOutcome(winner=winner, att_effective=att_eff,
-                          def_effective=def_eff, day=day)
+                          def_effective=def_eff, day=day,
+                          losers_loss_frac=loss_frac)

@@ -195,3 +195,5 @@
 - Урон 30% ВВП за одну битву — НА ПЕРЕСМОТР: слишком жёстко, привести к долям
   процента ВВП с зависимостью от сил сторон. Формулу боевых потерь показать
   владельцу ДО правки.
+
+- Edge capping when loser strength is zero: edge clamped to 1 → maximum 8% loser loss (BASE_LOSS 3% + EDGE_K 5%); winner always loses flat 1% GDP per battle regardless of edge (design decision: avoids division by zero and keeps losses proportional to combat advantage).
