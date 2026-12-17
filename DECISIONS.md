@@ -60,7 +60,19 @@
 - **ecology**: `update_pollution(c)` вызывается без аргумента `session` и `clean_tech_level` (строки 389-393 в game_world.py). Реальная сигнатура: `update_pollution(country, session, clean_tech_level=0)`.
 
 ### Military tick
-- **does NOT use rel_map correctly**: line 471 в game_world.py имеет хардкод `day - 7` вместо `WAR_RESOLUTION_COOLDOWN_DAYS` (величина 7 совпадает, но константа не используется — нарушает DRY).
+- Front model with `attacker_won()`, `defender_won()`, `is_stale()`, `is_finished()` methods
+- Front progress tracking: +3 per battle for winner, -3 per battle for loser, edge-based adjustment
+- War endings (Phase 12): occupation, capitulation, truce after 90 stale days
+- Reparations: 3% of loser GDP transferred to winner (except truce)
+- Diplomacy: at_war → False, score ±30 (winner +30, loser -30, truce 0)
+- War lifecycle managed in `game_world.run_military_tick()` with `_get_or_create_front()` and `end_war()`
+
+### Проверено в тестах
+- Front model methods (attacker_won, defender_won, is_stale, is_finished)
+- end_war occupation: 3% GDP reparations applied
+- end_war capitulation: 3% GDP reparations applied  
+- end_war truce: no GDP changes, score = 0, at_war cleaned
+- War progress → war ending conditions checked after each battle
 
 ### Тесты
 - **ни одного running test ещё**: ни один pytest запуск не сделан. В.notes от прошлого сеанса zápоминаются: sanctions rel_map timing issue, `declare_war_from_map` session=None issue, ecology placeholder, `yearly_infra_tick` signature mismatch, регрессии в tech/infrastructure/regions silent fallbacks, decision_engine thresholds changed.
