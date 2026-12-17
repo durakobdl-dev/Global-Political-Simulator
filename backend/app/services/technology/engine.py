@@ -2,8 +2,9 @@
 
 Each country has a set of named research domains (Technology rows). Investing
 R&D budget converts into research points; crossing a deterministic threshold
-advances the domain's level. Tech multiplier = 1 + 0.02 * sum(levels), capped
-at 1.5, and feeds compute_gdp each tick.
+advances the domain's level. Tech multiplier = 1 + 0.02 * sum(levels),
+capped per development band (convergence, see TECH_CAP_DEVELOPED/
+DEVELOPING), and feeds compute_gdp each tick.
 
 Modified for in-memory usage: accepts country_map dict instead of session.
 Provides backward-compatible session-based fallback.
@@ -21,6 +22,25 @@ from app.models.technology import Technology
 def _threshold(level: int) -> float:
     # level 1 needs 1e9, grows ~1.5x each level (deterministic).
     return 1e9 * (1.5 ** max(0, level))
+
+
+# GDP growth calibration (DECISIONS.md, next-phase task 4): the tech
+# multiplier's ceiling is wealth-dependent (economic convergence), read
+# from the seed's gdp_per_capita_usd column — a deterministic, feedback-free
+# band split. Developed economies (gdp_pp >= 15k, matching the seed's
+# sector bands) cap at +4%/yr (target 2-5%); developing cap at +12%/yr
+# (target 10-15%). Without this, every country hits the flat 1.5 cap in
+# ~30 ticks and stays there: +50%/yr for everyone, all year.
+TECH_CAP_DEVELOPED = 1.04
+TECH_CAP_DEVELOPING = 1.12
+TECH_CAP_BAND_GDP_PP = 15_000.0
+
+
+def _tech_cap(country) -> float:
+    gdp_pp = getattr(country, "gdp_per_capita_usd", None) or 0.0
+    if gdp_pp >= TECH_CAP_BAND_GDP_PP:
+        return TECH_CAP_DEVELOPED
+    return TECH_CAP_DEVELOPING
 
 
 def _domains_from_map(country_id: str, country_map: dict) -> list:
@@ -105,18 +125,21 @@ def invest_rd(country, rd_share: float = 0.0, country_map: dict = None, session:
 
 
 def tech_multiplier(country_id: str, country_map: dict = None) -> float:
-    """Compute tech multiplier for a country using in-memory country_map.
+    """Compute tech multiplier for a country using the in-memory country_map.
 
-    Tech multiplier = 1 + 0.02 * sum(levels), capped at 1.5.
+    Tech multiplier = 1 + 0.02 * sum(levels), capped per country by its
+    development band (convergence: developed 1.04, developing 1.12).
     Uses in-memory country_map dict instead of session.query."""
     if country_map is None:
         return 1.0
+    country = country_map.get(country_id)
     domains = _domains_from_map(country_id, country_map)
     if not domains:
         return 1.0
     total_level = sum(d.level or 0 for d in domains)
     mult = 1.0 + 0.02 * total_level
-    return min(mult, 1.5)
+    cap = _tech_cap(country) if country is not None else TECH_CAP_DEVELOPED
+    return min(mult, cap)
 
 
 def advance_level(domain: Technology) -> None:
