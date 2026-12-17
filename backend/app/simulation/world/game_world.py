@@ -529,14 +529,9 @@ class GameWorld:
         pass
 
     def run_military_tick(self, rel_map: dict, country_map: dict) -> None:
-        """Resolve one battle per at-war pair, at most once per
-        ``WAR_RESOLUTION_COOLDOWN_DAYS`` per pair (deterministic seed).
-
-        Pairs iterate in canonical (a<b) order; the *first* aggressor
-        keeps ``resolve_conflict`` semantics. Uses in-memory rel_map
-        for lookups instead of session.query.
-        """
-        from app.services.military.conflicts import resolve_conflict
+        """Resolve one battle per at-war pair, manage front progress,
+        and handle war endings (occupation, capitulation, truce)."""
+        from app.services.military.conflicts import resolve_conflict, end_war, _get_or_create_front
 
         day = self.time.day_index
         resolved_any = False
@@ -548,22 +543,56 @@ class GameWorld:
                 continue
             if (rel.resolved_day or 0) > day - WAR_RESOLUTION_COOLDOWN_DAYS:
                 continue
+
             resolved_any = True
             # canonical (a<b) pair: a is attacker, b is defender
             att, def_ = key[0], key[1]
+
+            # Get or create front for this war
+            front = _get_or_create_front(self.session, att, def_, day)
+
+            # Resolve battle
             outcome = resolve_conflict(self, att, def_, day=day, seed="W1")
             rel.resolved_day = day
+            front.last_battle_day = day
+
+            # Update front progress based on battle outcome
+            # edge is in [0, 1], so progress change is 3 + edge ≈ 3–4
+            progress_delta = 3.0 + outcome.edge
+            if outcome.winner == att:
+                front.progress += progress_delta
+                front.stall_days = 0
+            else:
+                front.progress -= progress_delta
+                front.stall_days = 0
+
             ev = GameEvent(
                 category="military",
                 title=f"Battle {'won' if outcome.winner == att else 'lost'} by {att}",
                 description=(f"{att} vs {def_}: {outcome.winner} prevails "
-                             f"(day {day})."),
+                             f"(day {day}, front progress: {front.progress:.1f})."),
                 day=day, country_id=att,
                 payload={"type": "battle", "attacker_id": att,
-                         "defender_id": def_, "winner_id": outcome.winner},
+                         "defender_id": def_, "winner_id": outcome.winner,
+                         "front_progress": front.progress},
             )
             self.bus.publish(ev)
             self._events.append(ev)
+
+            # Check war ending conditions
+            if front.attacker_won():
+                end_war(self, att, def_, att, "occupation", day)
+            elif front.defender_won():
+                end_war(self, att, def_, def_, "capitulation", day)
+            elif front.is_stale():
+                # Stale front: truce without reparations
+                end_war(self, att, def_, att, "truce", day)  # attacker as nominal winner for event
+            else:
+                # War continues: increment stall_days if no progress
+                # (stall_days already reset to 0 above when there's progress)
+                # But if edge was 0 and progress didn't change? edge is always >= 0
+                # and progress_delta >= 3, so progress always changes.
+                pass
 
         # Only persist when a battle actually happened this tick; the
         # run_tick() commit at tick end covers the no-change case.

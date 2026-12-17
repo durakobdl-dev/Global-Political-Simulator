@@ -35,3 +35,20 @@ class Front(Base):
     started_day = Column(Integer, default=0)
     last_battle_day = Column(Integer, default=0)
     stall_days = Column(Integer, default=0)
+
+    # War outcome thresholds
+    VICTORY_THRESHOLD = 100.0
+    DEFEAT_THRESHOLD = -100.0
+    STALE_DAYS = 90
+
+    def attacker_won(self) -> bool:
+        return self.progress >= self.VICTORY_THRESHOLD
+
+    def defender_won(self) -> bool:
+        return self.progress <= self.DEFEAT_THRESHOLD
+
+    def is_stale(self) -> bool:
+        return self.stall_days >= self.STALE_DAYS
+
+    def is_finished(self) -> bool:
+        return self.attacker_won() or self.defender_won() or self.is_stale()

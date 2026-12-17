@@ -14,7 +14,8 @@ from dataclasses import dataclass
 
 from app.models.country import Country
 from app.models.diplomacy import BilateralRelation
-from app.models.military import MilitaryPower
+from app.models.military import MilitaryPower, Front
+from app.simulation.events.event import GameEvent
 
 NOISE_RANGE = 0.1
 ALLY_JOIN_FACTOR = 0.5
@@ -35,6 +36,7 @@ class ConflictOutcome:
     def_effective: float
     day: int
     losers_loss_frac: float
+    edge: float
 
 
 def strength(power: MilitaryPower | None) -> float:
@@ -138,4 +140,103 @@ def resolve_conflict(world, att: str, def_: str, day: int,
 
     return ConflictOutcome(winner=winner, att_effective=att_eff,
                           def_effective=def_eff, day=day,
-                          losers_loss_frac=loss_frac)
+                          losers_loss_frac=loss_frac, edge=edge)
+
+
+# --- War lifecycle ----------------------------------------------------
+
+REPARATIONS_FRACTION = 0.03  # 3% of loser GDP
+DIPLOMACY_SCORE_SHIFT = 30   # winner +30, loser -30
+
+
+def _get_or_create_front(session, att: str, def_: str, day: int) -> Front:
+    """Get existing front or create new one for (att, def_) pair."""
+    from app.models.military import Front
+    front = (session.query(Front)
+             .filter(Front.att_id == att, Front.def_id == def_)
+             .one_or_none())
+    if front is None:
+        front = Front(att_id=att, def_id=def_, started_day=day,
+                      last_battle_day=day, progress=0.0, stall_days=0)
+        session.add(front)
+        session.flush()
+    return front
+
+
+def end_war(world, att: str, def_: str, winner: str, reason: str, day: int) -> None:
+    """End war between att and def_, apply reparations and diplomacy changes.
+
+    Args:
+        world: GameWorld instance
+        att: attacker country id
+        def_: defender country id
+        winner: 'att' or 'def'
+        reason: 'occupation' | 'capitulation' | 'truce'
+        day: current day
+    """
+    session = world.session
+    from app.models.diplomacy import BilateralRelation
+
+    # Determine actual winner and loser based on the flag ('att' or 'def')
+    if winner == "att":
+        actual_winner_id = att
+        loser_id = def_
+    elif winner == "def":
+        actual_winner_id = def_
+        loser_id = att
+    else:
+        raise ValueError("winner must be 'att' or 'def'")
+
+    # Reparations: loser pays 3% of GDP to winner (except truce)
+    if reason != "truce":
+        loser_country = session.get(Country, loser_id)
+        winner_country = session.get(Country, actual_winner_id)
+        if loser_country and winner_country:
+            reparations = (loser_country.gdp_usd or 0.0) * REPARATIONS_FRACTION
+            loser_country.gdp_usd = (loser_country.gdp_usd or 0.0) - reparations
+            winner_country.gdp_usd = (winner_country.gdp_usd or 0.0) + reparations
+
+    # Diplomacy: reset at_war, shift score
+    rel = (session.query(BilateralRelation)
+           .filter(BilateralRelation.a_id == att, BilateralRelation.b_id == def_)
+           .one_or_none())
+    if rel is None:
+        rel = (session.query(BilateralRelation)
+               .filter(BilateralRelation.a_id == def_, BilateralRelation.b_id == att)
+               .one_or_none())
+    if rel is None:
+        # Create relation if doesn't exist
+        rel = BilateralRelation(a_id=att, b_id=def_, at_war=True, score=0)
+        session.add(rel)
+        session.flush()
+
+    rel.at_war = False
+    if reason != "truce":
+        if winner == att:
+            rel.score = min(100, (rel.score or 0) + DIPLOMACY_SCORE_SHIFT)
+        else:
+            rel.score = max(-100, (rel.score or 0) - DIPLOMACY_SCORE_SHIFT)
+    else:
+        # Truce: reset score to 0
+        rel.score = 0
+
+    # Delete front
+    front = (session.query(Front)
+             .filter(Front.att_id == att, Front.def_id == def_)
+             .one_or_none())
+    if front is not None:
+        session.delete(front)
+
+    session.flush()
+
+    # Emit event
+    ev = GameEvent(
+        category="military",
+        title=f"War ended: {winner} won by {reason}",
+        description=f"{att} vs {def_} ended on day {day}: {reason}.",
+        day=day, country_id=winner,
+        payload={"type": "war_end", "attacker_id": att,
+                 "defender_id": def_, "winner_id": winner, "reason": reason}
+    )
+    world.bus.publish(ev)
+    world._events.append(ev)
