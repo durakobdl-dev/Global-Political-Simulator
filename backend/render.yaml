@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: global-political-simulator
+    env: docker
+    plan: free
+    build:
+      # Deploy uses `pip install -r requirements-prod.txt` inside the venv
+      # + alembic upgrade head on startup (Render runs this from the
+      # Dockerfile or build command). We mirror that here.
+    startCommand: >
+      sh -c "pip install -r requirements-prod.txt
+      && alembic upgrade head
+      && python -m app.main"
+    # Render injects DATABASE_URL, TELEGRAM_BOT_TOKEN, ADMIN_API_KEY,
+    # BOT_TOKEN automatically from the dashboard.
+    healthCheck:
+      httpPath: /health
+      interval: 10s
+      timeout: 5s
+      # Render free plan: use an HTTP 200 as readiness signal.
+      # Our /health probes the DB and returns 503 on failure.
+    envVariables:
+      DATABASE_URL: "${DATABASE_URL}"
+      TELEGRAM_BOT_TOKEN: "${BOT_TOKEN}"
+      ADMIN_API_KEY: "${ADMIN_API_KEY}"
+      BOT_TOKEN: "${BOT_TOKEN}"
+      ADMIN_USERNAMES: "${ADMIN_USERNAMES}"

@@ -8,6 +8,8 @@ class Settings(BaseSettings):
     DATABASE_URL: str = "sqlite:///data/gps.db"
     SECONDS_PER_GAME_DAY: int = 6
     TELEGRAM_BOT_TOKEN: str = ""
+    # BOT_TOKEN is the Render/Neon env name; both spellings work.
+    BOT_TOKEN: str = ""
     ADMIN_API_KEY: str = "change-me"
     # Comma-separated Telegram usernames allowed to run /pause, /resume.
     ADMIN_USERNAMES: str = ""
@@ -16,6 +18,12 @@ class Settings(BaseSettings):
     @property
     def is_sqlite(self) -> bool:
         return self.DATABASE_URL.startswith("sqlite")
+
+    @property
+    def bot_token(self) -> str:
+        """The Telegram token under either spelling (TELEGRAM_BOT_TOKEN
+        or the shorter BOT_TOKEN used by Render)."""
+        return self.TELEGRAM_BOT_TOKEN or self.BOT_TOKEN
 
     def admin_usernames(self) -> frozenset[str]:
         """ADMIN_USERNAMES parsed to a lowercase set (membership is case-insensitive)."""

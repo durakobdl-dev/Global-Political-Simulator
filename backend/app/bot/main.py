@@ -97,9 +97,9 @@ def start_bot(app=None) -> Optional[asyncio.Task]:
 
     from app.core.config import settings
 
-    token = settings.TELEGRAM_BOT_TOKEN
+    token = settings.bot_token
     if not token:
-        logger.info("[bot] TELEGRAM_BOT_TOKEN not set — bot polling disabled")
+        logger.info("[bot] BOT_TOKEN/TELEGRAM_BOT_TOKEN not set — bot polling disabled")
         return None
 
     async def _poll() -> None:
