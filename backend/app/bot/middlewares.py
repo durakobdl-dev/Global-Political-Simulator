@@ -1,18 +1,22 @@
-"""Admin-key gating for aiogram.
+"""Admin gating for the Telegram bot (by username, case-insensitive).
 
-The bot trusts the local FastAPI server for the real check (admin
-endpoints reject a bad key with 403); this middleware only decides
-which user ids may even be *told* they can pause/resume. Keep the set
-small and explicit.
+ADMIN_USERNAMES (env) is the allow-list; the bot only *tells* allowed
+users about /pause and /resume — the real check happens server-side
+(admin API rejects a bad key with 403). Keep the list small and
+explicit.
 """
 from __future__ import annotations
 
-import os
+from app.core.config import settings
 
-ADMIN_USER_IDS = {
-    int(v) for v in os.environ.get("GPS_ADMIN_USER_IDS", "1").split(",") if v.strip()
-}
+# Lazy: read env at call time so test env patches and late .env loads work.
+def admin_usernames() -> frozenset[str]:
+    return settings.admin_usernames()
 
 
-def is_admin(user_id: int) -> bool:
-    return user_id in ADMIN_USER_IDS
+def is_admin(message) -> bool:
+    user = getattr(message, "from_user", None)
+    if user is None:
+        return False
+    username = (getattr(user, "username", None) or "").lower()
+    return username in admin_usernames()

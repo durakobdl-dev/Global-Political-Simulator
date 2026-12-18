@@ -19,10 +19,25 @@ depends_on: Union[str, Sequence[str], None] = None
 
 
 def upgrade() -> None:
-    """Add sectors JSON column to the countries table."""
+    """Add sectors JSON column to the countries table.
+
+    ``server_default`` is dialect-aware: SQLite wants the literal '{}'
+    while PostgreSQL (JSONB) needs the cast ``'{}'::jsonb`` — a bare
+    ``DEFAULT {}`` is a syntax error there.
+    """
+    from alembic import op
+
+    if op.get_bind().dialect.name == "postgresql":
+        # sa.text renders verbatim (a plain string gets its quotes escaped
+        # by the compiler and becomes an invalid JSON literal); the column
+        # is a native ``json`` type, so cast to json, not jsonb.
+        server_default = sa.text("'{}'::json")
+    else:
+        server_default = "{}"
     op.add_column(
         'countries',
-        sa.Column('sectors', sa.JSON(), nullable=False, server_default='{}'),
+        sa.Column('sectors', sa.JSON(), nullable=False,
+                  server_default=server_default),
     )
 
 
