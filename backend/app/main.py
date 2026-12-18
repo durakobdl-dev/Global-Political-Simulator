@@ -93,6 +93,25 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="Global Political Simulator", lifespan=lifespan)
 
+# CORS — restrict to the frontend origin (Render injects GPS_WEB_URL)
+from fastapi.middleware.cors import CORSMiddleware
+
+allowed_origins = os.environ.get("GPS_WEB_URL", "").split(",")
+# Filter out empty strings and http:// (only allow https://)
+allowed_origins = [o.strip() for o in allowed_origins if o.strip() and o.strip().startswith("https://")]
+
+# Fallback for development if GPS_WEB_URL not set
+if not allowed_origins:
+    allowed_origins = ["https://mir-xhl6.onrender.com"]
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=allowed_origins,
+    allow_credentials=True,
+    allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allow_headers=["Content-Type", "X-Admin-Key", "Authorization"],
+)
+
 from app.api.v1.endpoints import news as news_endpoints  # noqa: E402
 from app.api.v1.endpoints import admin as admin_endpoints  # noqa: E402
 from app.api.v1.endpoints import countries as country_endpoints  # noqa: E402
