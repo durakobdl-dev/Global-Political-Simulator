@@ -337,4 +337,28 @@
 - Гейты: полный стенд 161 passed (SQLite), перф не трогал.
 - Пуш: следующий коммит подхватит Render и перевыложится автоматически.
 
+## Сделано 2026-12-18 (вечер2) — fix(render): uvicorn entrypoint, PORT, task tracebacks
+
+- Ошибка второго деплоя на Render: «Application exited early» через
+  ~16 с, без traceback. Причина: `python -m app.main` только импортировал
+  модуль, без `__main__` — процесс завершился, uvicorn не запускался.
+- Исправление:
+  * app/main.py: `main()` запускает `uvicorn.run(app, host="0.0.0.0",
+    port=int(os.environ.get("PORT","8000")), log_level="info")` —
+    блокирует процесс, слушает PORT от Render, биндит 0.0.0.0.
+  * app/main.py + app/bot/main.py: monkey-patch `asyncio.create_task`
+    → оборачивает callback в логирование полного traceback. Падение
+    любой фоновой задачи (бот polling, scheduler тик) теперь видно в
+    логах Render.
+  * app/main.py: при старте логируются presence-only env vars
+    (BOT_TOKEN, TELEGRAM_BOT_TOKEN, ADMIN_API_KEY, ADMIN_USERNAMES,
+    DATABASE_URL), порт, строка "[app started]".
+  * app/bot/main.py: `if __name__ == "__main__"` — standalone режим
+    тоже покрыт task-death логированием.
+- Тесты: 161 passed (SQLite).
+- Репетиция (tools/rehearse_deploy.py, PG 17, postgresql+psycopg://):
+  ALL STEPS PASSED (18 таблиц, 190 стран, 3 тика, single-process boot,
+  /health 200).
+- Пуш: fd0dba9 → origin/main. Render подхватит и перевыложится.
+
 
