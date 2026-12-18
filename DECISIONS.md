@@ -248,3 +248,66 @@
   владельцу ДО правки.
 
 - Edge capping when loser strength is zero: edge clamped to 1 → maximum 8% loser loss (BASE_LOSS 3% + EDGE_K 5%); winner always loses flat 1% GDP per battle regardless of edge (design decision: avoids division by zero and keeps losses proportional to combat advantage).
+
+## Сделано 2026-12-18 — фаза 18 (PostgreSQL)
+
+- Конфиг (app/core/config.py): ADMIN_USERNAMES (строка, разбор через
+  admin_usernames() — lower-cased set, case-insensitive); BOT_TOKEN — алиас
+  TELEGRAM_BOT_TOKEN (property bot_token). Итог: ключи не зашиты, токен —
+  env.
+- app/main.py: /health теперь проверяет БД (SELECT 1) и отдаёт 503 при
+  ошибке → readiness-прогон Render корректен. Lifespan: start_bot/stop_bot
+  (aiogram polling в своём event loop внутри web-процесса) —
+  один процесс (web + scheduler + bot polling), как требует бесплатный
+  план Render.
+- app/bot/middlewares.py: admin-проверка по username
+  (ADMIN_USERNAMES) вместо GPS_ADMIN_USER_IDS; is_admin() ленивый
+  (чтение env/settings при вызове).
+- Миграции под PostgreSQL (оба правки критичны):
+  * add_pk_widen_to_string4: была raw-SQLite DDL (не запускается на PG) —
+    теперь ветка по dialect: SQLite — старый путь; PG — ALTER COLUMN TYPE
+    VARCHAR(4) на 14 колонках (id/фКи всех таблиц, включая technologies
+    и event_log, которых SQLite-путь пропускал — иначе FK остаются
+    String(2) и отклоняют seed с 4-символьными ISO-кодами).
+  * add_sectors_column: server_default='{}' рендерился как DEFAULT {}
+    — синтаксическая ошибка PG; теперь sa.text("'{}'::json") (колонка
+    native json, не jsonb — иначе cast не подходит).
+- tools/rehearse_deploy.py: репетиция «как на Render» на локальном
+  PostgreSQL 17 (17.12): alembic upgrade head (вся цепочка), parity
+  alembic==create_all (18 таблиц), seed 190 стран через scripts/load_seed.py,
+  3 тика GameWorld (committed, snapshots), single-process boot
+  (lifespan: create_all + scheduler + bot polling), /health 200.
+  Реальный цикл бит по цепочке миграций на PG прошёл.
+- Тесты: tests/test_main.py (+7): admin_usernames парсер, /health 200/503
+  (DB-down), start_bot/stop_bot в одном event loop + отключение без
+  токена, is_admin по username (case-insensitive, no from_user).
+- Гейты: полный стенд 161 passed (1 perf в deselect), перф не трогал.
+- Результат репетиции на PG: ALL STEPS PASSED → готов к Render/Neon.
+- Пуш после закрытия фазы (правило с 18.12): 20c5f1c + cdc10a9 в origin/main.
+- Замечание: бинарь /bin/pg_ctl в роли установки; для репетиции
+  достаточно уже работающего postgresql-x64-17 (PostgreSQL 17.12), что и
+  использовалось. Если понадобится автостенд — поставить вручную.
+
+## Сделано 2026-12-18 — фаза 19 (deploy): НЕ ВЫПОЛНЕНА — требуется панель
+
+- Готово в коде (без панелей):
+  * backend/render.yaml: web service, startCommand = pip install
+    requirements-prod.txt && alembic upgrade head && python -m app.main,
+    healthCheck /health, envVariables из Dashboard (DATABASE_URL,
+    TELEGRAM_BOT_TOKEN, BOT_TOKEN alias, ADMIN_API_KEY,
+    ADMIN_USERNAMES).
+  * backend/DEPLOY.md: пошагово от создания базы Neon до первого
+    запуска + чеклист проверки (/health, /api/sim, /api/world, лог
+    [bot] polling) + администраторские username + опционально локальный
+    прогон на Neon.
+  * BOT_TOKEN alias + config bot_token (см. фазу 18).
+  * tools/rehearse_deploy.py — прогоняется на PG 17, ALL STEPS PASSED
+    (симуляция ближайшего времени: код не менялся с 20c5f1c).
+- НЕ сделано (по заданию владельца): реальный деплой в панель Render
+  и подключение DATABASE_URL к Neon — владелец вставляет строку сам;
+  ключи/токены в код не зашиты.
+- Ожидаемые проверки в панели после выкладки: GET /health → 200
+  {"status":"ok"}; GET /api/sim → day 0; GET /api/world → 190 стран;
+  в логах Render — «[bot] polling»; в Neon — таблицы после
+  alembic upgrade head (alembic_version = add_fronts_table).
+
