@@ -14,6 +14,8 @@ class Settings(BaseSettings):
     # Comma-separated Telegram usernames allowed to run /pause, /resume.
     ADMIN_USERNAMES: str = ""
     DEBUG: bool = True
+    # Port uvicorn binds to — Render injects its own PORT; locally 8000.
+    PORT: int = 8000
 
     @property
     def is_sqlite(self) -> bool:
@@ -24,6 +26,16 @@ class Settings(BaseSettings):
         """The Telegram token under either spelling (TELEGRAM_BOT_TOKEN
         or the shorter BOT_TOKEN used by Render)."""
         return self.TELEGRAM_BOT_TOKEN or self.BOT_TOKEN
+
+    @property
+    def self_api_url(self) -> str:
+        """Base URL this process exposes its own API on.
+
+        Render injects PORT via env; locally defaults to 8000. The bot
+        handlers call /api/sim etc. against this same address, so the
+        bot's URL always matches the web server's listening address.
+        """
+        return f"http://127.0.0.1:{self.PORT}"
 
     def admin_usernames(self) -> frozenset[str]:
         """ADMIN_USERNAMES parsed to a lowercase set (membership is case-insensitive)."""

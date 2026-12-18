@@ -120,15 +120,16 @@ def health():
 def main() -> None:
     """Entry point: ``python -m app.main``.
 
-    Reads PORT from the environment (Render injects its own), binds
-    0.0.0.0 (Render's proxy forwards to the container IP), and runs
-    uvicorn — which keeps the process alive for the web server, scheduler
-    and bot polling. Nothing exits early.
+    Reads PORT from settings (which reads from environment — Render injects
+    its own PORT; locally defaults to 8000), binds 0.0.0.0 (Render's
+    proxy forwards to the container IP), and runs uvicorn — which keeps
+    the process alive for the web server, scheduler and bot polling.
+    Nothing exits early.
     """
     import uvicorn
 
     host = os.environ.get("HOST", "0.0.0.0")
-    port = int(os.environ.get("PORT", "8000"))
+    port = settings.PORT
     _install_task_death_logging()
     logger.info("[boot] starting uvicorn on %s:%d (web+scheduler+bot)", host, port)
     # uvicorn.run blocks until the server stops — this is what keeps the

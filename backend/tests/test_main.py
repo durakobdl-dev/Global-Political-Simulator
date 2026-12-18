@@ -1,5 +1,6 @@
 """Single-process web app: /health DB probe + embedded bot polling."""
 import asyncio
+import os
 from types import SimpleNamespace
 
 from app.core.config import Settings, settings
@@ -13,6 +14,44 @@ def test_admin_usernames_parser():
 
 def test_admin_usernames_empty():
     assert Settings().admin_usernames() == frozenset()
+
+
+def test_self_api_url_default_8000():
+    """Without PORT env, the bot's API base is 127.0.0.1:8000 — matches
+    uvicorn's default in main()."""
+    s = Settings()
+    assert s.PORT == 8000
+    assert s.self_api_url == "http://127.0.0.1:8000"
+
+
+def test_self_api_url_reads_port_env(monkeypatch):
+    """Render injects PORT (e.g. 10000); the bot and uvicorn must agree
+    on the same address — the previous /status bug was the fixed
+    localhost:8000 in GPS_API_BASE."""
+    monkeypatch.setenv("PORT", "10000")
+    s = Settings()
+    assert s.PORT == 10000
+    assert s.self_api_url == "http://127.0.0.1:10000"
+
+
+def test_uvicorn_uses_settings_port(monkeypatch):
+    """main() must read PORT from settings, not hardcode 8000."""
+    from app.main import main
+
+    monkeypatch.setenv("PORT", "10000")
+    monkeypatch.setattr("app.core.config.settings.PORT", 10000)
+    captured = {}
+
+    def _fake_uvicorn(app, host, port, log_level):
+        captured["host"] = host
+        captured["port"] = port
+
+    import app.main as m
+
+    monkeypatch.setattr("uvicorn.run", _fake_uvicorn)
+    m.main()
+    assert captured["port"] == 10000
+    assert captured["host"] == "0.0.0.0"
 
 
 def test_health_ok(client):

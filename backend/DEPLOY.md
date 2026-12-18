@@ -31,11 +31,17 @@ postgres://db_owner:PASSWORD@EP-xxxx.us-east-2.aws.neon.tech:5432/neondb
 
 | Variable        | Value / Example                                    |
 |-----------------|----------------------------------------------------|
-| `DATABASE_URL`  | `postgresql+psycopg2://postgres:PASSWORD@host:5432/dbname` |
+| `DATABASE_URL`  | `postgresql+psycopg://postgres:PASSWORD@host:5432/dbname` |
 | `TELEGRAM_BOT_TOKEN` | Token from @BotFather                            |
 | `ADMIN_API_KEY`  | Any secret (e.g. `my-secret-key`)                 |
 | `BOT_TOKEN`     | Same as `TELEGRAM_BOT_TOKEN` (Render alias)       |
 | `ADMIN_USERNAMES` | Comma-separated Telegram usernames, e.g. `alice,bob` |
+
+Note: Render injects `PORT` automatically — do NOT set it yourself. The
+app reads `PORT` from the environment and uses it for BOTH uvicorn (web)
+and the bot's API calls (`settings.self_api_url` →
+`http://127.0.0.1:<PORT>`). If you hard-set `PORT`, the bot will call the
+wrong port and `/status` will silently fail.
 
 5. Set **Build Command** (if not auto from `render.yaml`):
 

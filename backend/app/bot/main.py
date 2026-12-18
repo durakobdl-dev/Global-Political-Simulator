@@ -31,13 +31,14 @@ from aiogram.types import (
 
 from app.bot.middlewares import is_admin
 from app.bot.routers import handle_pause, handle_resume, handle_start, handle_status
+from app.core.config import settings
 
 logger = logging.getLogger(__name__)
 
 router = Router()
 
 _ADMIN_KEY = os.environ.get("ADMIN_API_KEY", "change-me")
-_API_BASE = os.environ.get("GPS_API_BASE", "http://localhost:8000")
+_API_BASE = settings.self_api_url
 _WEB_URL = os.environ.get("GPS_WEB_URL", "http://localhost:5173")
 
 _polling_task: Optional[asyncio.Task] = None

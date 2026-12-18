@@ -361,4 +361,34 @@
   /health 200).
 - Пуш: fd0dba9 → origin/main. Render подхватит и перевыложится.
 
+## Сделано 2026-12-18 (вечер3) — fix(render): /status молчал на prod
+
+- Ошибка третьего деплоя на Render: бот отвечал на /start, но /status
+  молчал. Traceback: httpx.ConnectError Connection refused в
+  app/bot/routers.py: handle_status → client_api.get("/api/sim").
+- Причина: app/bot/main.py зашивал `_API_BASE = GPS_API_BASE или
+  http://localhost:8000`, а Render подаёт свой PORT (не 8000). Бот звонил
+  на неправильный порт, и uvicorn ничего не слушал там.
+- Исправление:
+  * app/core.config.py: новое поле `PORT: int = 8000` и свойство
+    `self_api_url` → `http://127.0.0.1:<PORT>`. Читает PORT из окружения
+    так же, как uvicorn в main.py — один источник правды для адреса и
+    порта.
+  * app/bot/main.py: `_API_BASE = settings.self_api_url` — больше нет
+    зашитого localhost:8000.
+  * app/main.py: `port = settings.PORT` вместо
+    `int(os.environ.get("PORT", "8000"))` — uvicorn и бот читают порт
+    из одного места.
+  * Убрал лишние упоминания localhost:8000 из requirements и кода (остался
+    только GPS_WEB_URL по умолчанию — это внешний Mini App, не API).
+  * DEPLOY.md: предупреждение — не выставлять PORT вручную (Render
+    инжектит сам); PORT используется и вебом, и ботом.
+- Тесты: +3 (test_self_api_url_default_8000,
+  test_self_api_url_reads_port_env, test_uvicorn_uses_settings_port).
+  Полный стенд: 164 passed (SQLite).
+- Репетиция с PORT=10000: ALL STEPS PASSED — рассинхрон порта ловится
+  локально.
+- Пуш: следующий коммит (0d39ad6 +这次) → origin/main. Render
+  подхватит и перевыложится.
+
 
