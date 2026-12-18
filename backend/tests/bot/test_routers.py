@@ -18,8 +18,21 @@ from app.models.country import Country
 from app.models.admin import get_sim_state
 from datetime import date
 
-from app.bot.main import status
+from app.bot.main import status as status_cmd  # noqa: F401
 from app.bot.routers import handle_pause, handle_resume, handle_status, handle_start
+from app.bot.keyboards import menu_kb, status_kb
+from app.bot.texts import (
+    format_status,
+    format_welcome,
+    format_menu,
+    format_help,
+    format_error,
+    format_country_select,
+    format_news,
+    _flag,
+    _fmt_int,
+    _delta_str,
+)
 
 START_DATE_TEXT = "1991-01-01"
 
@@ -126,33 +139,128 @@ def test_resume_rejects_non_admin(fake_update, db_session):
     assert "admin" in out.lower()
 
 
-# --- URL validation tests for /status inline button ---
+# --- URL validation tests for /status keyboard ---
 
-def test_status_no_button_when_gps_web_url_is_empty(monkeypatch, db_session):
-    """Empty GPS_WEB_URL → no inline keyboard button."""
-    monkeypatch.setenv("GPS_WEB_URL", "")
-    msg = make_message()
-    answer, captured = make_answer()
-    msg.answer = answer
-    asyncio.run(status(msg, None))
-    assert captured["reply_markup"] is None
-
-
-def test_status_button_with_valid_https_url(monkeypatch, db_session):
-    """Valid GPS_WEB_URL=https://... → inline keyboard with button."""
-    monkeypatch.setenv("GPS_WEB_URL", "https://example.com/mini-app")
-    msg = make_message()
-    answer, captured = make_answer()
-    msg.answer = answer
-    asyncio.run(status(msg, None))
-    assert captured["reply_markup"] is not None
+def test_status_kb_no_button_when_web_url_empty(db_session):
+    """Empty GPS_WEB_URL → no Open game button."""
+    kb = status_kb(web_url="")
+    assert kb.inline_keyboard
+    # No url buttons present
+    urls = [b.url for row in kb.inline_keyboard for b in row if b.url]
+    assert urls == []
 
 
-def test_status_button_with_localhost_url_no_button(monkeypatch, db_session):
-    """localhost URL → no inline keyboard button (not HTTPS)."""
-    monkeypatch.setenv("GPS_WEB_URL", "http://localhost:5173")
-    msg = make_message()
-    answer, captured = make_answer()
-    msg.answer = answer
-    asyncio.run(status(msg, None))
-    assert captured["reply_markup"] is None
+def test_status_kb_button_with_valid_https_url(db_session):
+    """Valid GPS_WEB_URL=https://... → inline keyboard with url button."""
+    kb = status_kb(web_url="https://example.com/mini-app")
+    urls = [b.url for row in kb.inline_keyboard for b in row if b.url]
+    assert urls == ["https://example.com/mini-app"]
+
+
+def test_status_kb_no_button_with_localhost_url(db_session):
+    """localhost URL → no inline keyboard url button (not HTTPS)."""
+    kb = status_kb(web_url="http://localhost:5173")
+    urls = [b.url for row in kb.inline_keyboard for b in row if b.url]
+    assert urls == []
+
+
+# --- New: texts module tests ---
+
+def test_format_status_has_flag_and_blocks(db_session):
+    country = {"id": "US", "name": "United States", "gdp_usd": 1_000_000,
+               "gdp_per_capita_usd": 1000, "inflation_pct": 2.5,
+               "unemployment_pct": 4.0, "gov_budget_usd": 100_000,
+               "public_debt_usd": 50_000, "reserves_usd": 25_000,
+               "political_system": "democracy", "approval": 45.0,
+               "corruption_index": 20.0, "tax_rate_pct": 20.0,
+               "rd_share": 0.02, "population": 330_000_000,
+               "food_index": 80, "health_index": 80, "education_index": 80}
+    text = format_status(country=country, day=100, date_str="1991-04-10")
+    assert "🇺🇸" in text
+    assert "Экономика" in text
+    assert "Политика" in text
+    assert "Международное положение" in text
+    assert "▲" in text or "▼" in text or "━" in text
+
+
+def test_format_welcome_new():
+    text = format_welcome(is_returning=False)
+    assert "Global Political Simulator" in text
+    assert "🌍" in text
+
+
+def test_format_welcome_returning():
+    text = format_welcome(is_returning=True, country_name="США", day=5)
+    assert "США" in text
+    assert "5" in text
+
+
+def test_format_menu():
+    text = format_menu()
+    assert "Главное меню" in text
+
+
+def test_format_help():
+    text = format_help(seconds_per_day=6)
+    assert "Помощь" in text
+
+
+def test_format_error_generic():
+    text = format_error("generic")
+    assert "Что-то пошло не так" in text
+
+
+def test_format_country_select():
+    countries = [{"id": "US", "name": "United States", "political_system": "democracy",
+                  "gdp_usd": 21_000_000_000_000, "population": 330_000_000}]
+    text = format_country_select(countries, region_name="Мир", page=1, total_pages=1)
+    assert "🗺" in text
+    assert "United States" in text
+
+
+def test_format_news():
+    items = [{"category": "economy", "title": "Test news", "body": "Body text", "day": 10}]
+    text = format_news(items, day=10, page=1, total_pages=1)
+    assert "Мировые новости" in text
+    assert "Test news" in text
+
+
+def test_flag_emoji():
+    assert _flag("US") == "🇺🇸"
+    assert _flag("RU") == "🇷🇺"
+    assert _flag("") == "🏳️"
+    assert _flag("XX") == "🇽🇽"  # any 2-letter code produces a regional indicator
+
+
+def test_fmt_int():
+    assert _fmt_int(1000000) == "1 000 000"
+    assert _fmt_int(0) == "0"
+
+
+def test_delta_str():
+    assert _delta_str(110, 100) == " ▲10.0%"
+    assert _delta_str(90, 100) == " ▼10.0%"
+    assert _delta_str(100, 100) == ""
+    assert _delta_str(100, None) == ""
+
+
+# --- New: keyboards module tests ---
+
+def test_menu_kb_has_buttons():
+    kb = menu_kb(has_country=False)
+    texts = [b.text for row in kb.inline_keyboard for b in row]
+    assert "🆕 Новая игра" in texts
+    assert "🗞 Новости мира" in texts
+
+
+def test_menu_kb_with_country():
+    kb = menu_kb(has_country=True)
+    texts = [b.text for row in kb.inline_keyboard for b in row]
+    assert "🎮 Играть" in texts
+
+
+def test_status_kb_has_refresh_and_menu():
+    kb = status_kb(web_url="https://example.com")
+    texts = [b.text for row in kb.inline_keyboard for b in row]
+    assert "🔄 Обновить" in texts
+    assert "◀️ В меню" in texts
