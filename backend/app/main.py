@@ -1,6 +1,15 @@
-"""FastAPI application factory (single process: web + scheduler + bot polling)."""
+"""FastAPI application factory (single process: web + scheduler + bot polling).
 
+Run (Render startCommand): ``python -m app.main`` — serves uvicorn on
+0.0.0.0:$PORT (Render injects PORT), starts the APScheduler and embeds
+the Telegram bot polling in the same event loop.
+"""
+
+import asyncio
 import logging
+import os
+import traceback
+from typing import Any
 
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
@@ -10,6 +19,56 @@ from app.scheduler.jobs import start_scheduler, shutdown_scheduler
 from app.core.config import settings
 
 logger = logging.getLogger(__name__)
+
+
+def _env_present(name: str) -> str:
+    """Report whether an env var is set (presence only, never values)."""
+    return "set" if os.environ.get(name) else "unset"
+
+
+def _log_env_safety() -> None:
+    """Log which env vars are present — presence only, never values."""
+    logger.info(
+        "[boot] env: BOT_TOKEN=%s TELEGRAM_BOT_TOKEN=%s ADMIN_API_KEY=%s "
+        "ADMIN_USERNAMES=%s DATABASE_URL=%s",
+        _env_present("BOT_TOKEN"),
+        _env_present("TELEGRAM_BOT_TOKEN"),
+        _env_present("ADMIN_API_KEY"),
+        _env_present("ADMIN_USERNAMES"),
+        _env_present("DATABASE_URL"),
+    )
+
+
+def _install_task_death_logging() -> None:
+    """Log any background task death with the FULL traceback.
+
+    aiogram polling, APScheduler jobs and anything else scheduled via
+    asyncio.create_task must never fail silently — Render's
+    "Application exited early" needs a traceback in the logs.
+    """
+    import asyncio as _aio
+
+    orig_create_task = _aio.create_task
+
+    def _logged_create_task(coro, **kwargs: Any) -> _aio.Task:
+        task = orig_create_task(coro, **kwargs)
+
+        def _done(t: _aio.Task) -> None:
+            if t.cancelled():
+                return
+            exc = t.exception()
+            if exc is None:
+                return
+            logger.error(
+                "[bg] background task died:\n%s",
+                "".join(traceback.format_exception(type(exc), exc, exc.__traceback__)),
+            )
+
+        task.add_done_callback(_done)
+        return task
+
+    _aio.create_task = _logged_create_task
+    logger.debug("[boot] installed asyncio task-death logging")
 
 
 @asynccontextmanager
@@ -22,10 +81,14 @@ async def lifespan(app: FastAPI):
     from app.bot import start_bot, stop_bot
 
     bot_task = start_bot(app)
-    yield
-    if bot_task is not None:
-        await stop_bot()
-    shutdown_scheduler()
+    _log_env_safety()
+    logger.info("[app started] web + scheduler + bot polling in one process")
+    try:
+        yield
+    finally:
+        if bot_task is not None:
+            await stop_bot()
+        shutdown_scheduler()
 
 
 app = FastAPI(title="Global Political Simulator", lifespan=lifespan)
@@ -52,3 +115,26 @@ def health():
         return JSONResponse(status_code=503,
                             content={"status": "db-error", "detail": str(e)})
     return {"status": "ok"}
+
+
+def main() -> None:
+    """Entry point: ``python -m app.main``.
+
+    Reads PORT from the environment (Render injects its own), binds
+    0.0.0.0 (Render's proxy forwards to the container IP), and runs
+    uvicorn — which keeps the process alive for the web server, scheduler
+    and bot polling. Nothing exits early.
+    """
+    import uvicorn
+
+    host = os.environ.get("HOST", "0.0.0.0")
+    port = int(os.environ.get("PORT", "8000"))
+    _install_task_death_logging()
+    logger.info("[boot] starting uvicorn on %s:%d (web+scheduler+bot)", host, port)
+    # uvicorn.run blocks until the server stops — this is what keeps the
+    # Render process alive.
+    uvicorn.run(app, host=host, port=port, log_level="info")
+
+
+if __name__ == "__main__":
+    main()

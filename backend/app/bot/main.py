@@ -16,8 +16,9 @@ from __future__ import annotations
 import asyncio
 import logging
 import os
+import traceback
 from types import SimpleNamespace
-from typing import Optional
+from typing import Any, Optional
 
 import httpx
 from aiogram import Bot, Dispatcher, F, Router
@@ -40,6 +41,37 @@ _API_BASE = os.environ.get("GPS_API_BASE", "http://localhost:8000")
 _WEB_URL = os.environ.get("GPS_WEB_URL", "http://localhost:5173")
 
 _polling_task: Optional[asyncio.Task] = None
+
+
+def _install_task_death_logging() -> None:
+    """Log any background task death with the FULL traceback.
+
+    The bot polling coroutine and anything scheduled inside it must
+    never fail silently — standalone or embedded mode.
+    """
+    import asyncio as _aio
+
+    orig_create_task = _aio.create_task
+
+    def _logged_create_task(coro, **kwargs: Any) -> _aio.Task:
+        task = orig_create_task(coro, **kwargs)
+
+        def _done(t: _aio.Task) -> None:
+            if t.cancelled():
+                return
+            exc = t.exception()
+            if exc is None:
+                return
+            logger.error(
+                "[bot:bg] background task died:\n%s",
+                "".join(traceback.format_exception(type(exc), exc, exc.__traceback__)),
+            )
+
+        task.add_done_callback(_done)
+        return task
+
+    _aio.create_task = _logged_create_task
+    logger.debug("[bot] installed asyncio task-death logging")
 
 
 def _client() -> httpx.Client:
@@ -104,7 +136,7 @@ def start_bot(app=None) -> Optional[asyncio.Task]:
 
     async def _poll() -> None:
         dp, bot = _build(token)
-        print(f"[bot] polling (web app: {_WEB_URL}, api: {_API_BASE}) — Ctrl+C to stop")
+        logger.info("[bot] polling (web app: %s, api: %s)", _WEB_URL, _API_BASE)
         try:
             await dp.start_polling(bot)
         finally:
@@ -142,9 +174,14 @@ async def main() -> None:
             "TELEGRAM_BOT_TOKEN is not set — get a token from @BotFather "
             "and export it before running the bot."
         )
+    _install_task_death_logging()
     dp, bot = _build(token)
-    print(f"[bot] polling (web app: {_WEB_URL}, api: {_API_BASE}) — Ctrl+C to stop")
+    logger.info("[bot] polling (web app: %s, api: %s) — Ctrl+C to stop", _WEB_URL, _API_BASE)
     try:
         await dp.start_polling(bot)
     finally:
         await bot.session.close()
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
