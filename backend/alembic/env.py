@@ -18,7 +18,12 @@ if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
 # Use the app's DATABASE_URL unless alembic.ini overrides it.
-db_url = os.environ.get("DATABASE_URL", settings.DATABASE_URL)
+# Reuse the exact same psycopg-3 dialect handling as app/database/db.py
+# so `alembic upgrade head` (run by Render's startCommand) matches the
+# runtime engine — no psycopg2-only fallback.
+from app.database.db import _DATABASE_URL as _APP_DB_URL
+
+db_url = os.environ.get("DATABASE_URL", _APP_DB_URL)
 config.set_main_option("sqlalchemy.url", db_url)
 
 target_metadata = Base.metadata

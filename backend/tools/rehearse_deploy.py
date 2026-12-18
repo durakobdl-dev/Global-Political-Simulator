@@ -5,7 +5,7 @@ Mirrors production start: ``alembic upgrade head`` then the app
 process). Exits non-zero on the first failure.
 
 Run (from backend/, PostgreSQL running with db ``gps_rehearsal``):
-    set DATABASE_URL=postgresql+psycopg2://postgres:postgres@localhost:5432/gps_rehearsal
+    set DATABASE_URL=postgresql+psycopg://postgres:postgres@localhost:5432/gps_rehearsal
     venv\\Scripts\\python.exe tools\\rehearse_deploy.py
 """
 import os

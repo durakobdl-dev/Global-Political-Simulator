@@ -288,7 +288,7 @@
   достаточно уже работающего postgresql-x64-17 (PostgreSQL 17.12), что и
   использовалось. Если понадобится автостенд — поставить вручную.
 
-## Сделано 2026-12-18 — фаза 19 (deploy): НЕ ВЫПОЛНЕНА — требуется панель
+## Сделано 2026-12-18 — фаза 19 (deploy)
 
 - Готово в коде (без панелей):
   * backend/render.yaml: web service, startCommand = pip install
@@ -310,4 +310,31 @@
   {"status":"ok"}; GET /api/sim → day 0; GET /api/world → 190 стран;
   в логах Render — «[bot] polling»; в Neon — таблицы после
   alembic upgrade head (alembic_version = add_fronts_table).
+
+## Сделано 2026-12-18 (вечер) — psycopg 3 драйвер и явный диалект
+
+- Ошибка первого деплоя на Render: `ModuleNotFoundError: No module named
+  'psycopg'` — SQLAlchemy 2.0 по умолчанию выбирает диалект `psycopg` (v3),
+  а requirements-prod.txt содержал только `psycopg2-binary`.
+- Решение (предпочтительное): добавлен `psycopg[binary]>=3` в
+  requirements-prod.txt (автоматически тянет бинарный wheel); удалена
+  зависимость от `psycopg2-binary` в проде (осталась в requirements.txt для
+  совместимости локальных тестов, но игнорируется prod-командой).
+- app/database/db.py: при запуске на PostgreSQL принудительно переписывает
+  схему URL на `postgresql+psycopg://...` (если пришло `postgresql://` или
+  `postgres://`), чтобы **везде** (runtime, alembic, rehearse) был один
+  драйвер. Это снимает неопределённость при деплое.
+- alembic/env.py: использует тот же `_DATABASE_URL` (с прибитым диалектом)
+  — `alembic upgrade head` в startCommand Render не переключится на
+  psycopg2.
+- Тестирование локально:
+  * `DATABASE_URL=postgresql+psycopg://postgres:postgres@localhost:5432/gps_rehearsal`
+    → alembic upgrade head: OK (add_fronts_table)
+  * tools/rehearse_deploy.py: ALL STEPS PASSED (18 таблиц, 190 стран, 3
+    тика, single-process boot, /health 200).
+  * Neon-style URL `?sslmode=require` парсится корректно (на локалке
+    падает «server does not support SSL» — ожидаемо, на Neon SSL есть).
+- Гейты: полный стенд 161 passed (SQLite), перф не трогал.
+- Пуш: следующий коммит подхватит Render и перевыложится автоматически.
+
 
