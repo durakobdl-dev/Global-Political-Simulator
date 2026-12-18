@@ -13,6 +13,7 @@ from sqlalchemy.orm import Session
 from app.database.db import get_db
 from app.models.admin import get_sim_state
 from app.models.country import Country
+from app.services.api import get_sim_status, get_world_snapshot
 
 router = APIRouter(prefix="/api", tags=["countries"])
 
@@ -41,18 +42,12 @@ def _card(c: Country) -> dict:
 @router.get("/sim")
 def sim(db: Session = Depends(get_db)):
     """Public world-clock status for the Dashboard header."""
-    state = get_sim_state(db)
-    from app.models.snapshot import WorldSnapshot
-    last = (db.query(WorldSnapshot.day)
-            .order_by(WorldSnapshot.day.desc()).first())
-    day = max(_day(db), last[0] if last is not None else 0)
-    return {"day": day, "paused": bool(state.paused)}
+    return get_sim_status(db)
 
 
 @router.get("/world")
 def world(db: Session = Depends(get_db)):
-    rows = db.query(Country).order_by(Country.id).all()
-    return [_card(c) for c in rows]
+    return get_world_snapshot(db)
 
 
 @router.get("/countries/{country_id}")

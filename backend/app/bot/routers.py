@@ -1,29 +1,38 @@
 """Pure command handlers for the Telegram bot.
 
 Handlers take an update-ish object (user id + is_admin) and a sync
-httpx.Client pointed at the FastAPI server, and return the text to
-send. Keeping them pure makes the pin tests (plan phase 16) trivial —
-no aiogram or live server needed.
+SQLAlchemy session, and return the text to send. They call the shared
+service layer directly (no HTTP self-calls) — avoids deadlock where an
+async aiogram handler would block the event loop waiting on its own
+FastAPI endpoint.
 
     from app.bot.routers import handle_status, handle_pause, handle_resume
+    from app.database.db import SessionLocal
+
+    with SessionLocal() as db:
+        text = handle_status(..., db)
 """
 from __future__ import annotations
 
-import httpx
+from app.core.config import settings
+from app.services.api import get_sim_status, get_world_snapshot
+from sqlalchemy.orm import Session
 
-_API = ""  # base path; handlers build e.g. /api/sim
 _START = "1991-01-01"
 
 
-def handle_start(update, client_api: httpx.Client) -> str:
+def handle_start(update, session: Session) -> str:
     """Register/acknowledge a new user."""
     return f"Hi, user {update.user}! Use /status to see the world."
 
 
-def handle_status(update, client_api: httpx.Client) -> str:
-    """World clock + player country snapshot, as text."""
-    sim = client_api.get(_API + "/api/sim").json()
-    world = client_api.get(_API + "/api/world").json()
+def handle_status(update, session: Session) -> str:
+    """World clock + player country snapshot, as text.
+
+    Calls the shared service layer directly (no HTTP).
+    """
+    sim = get_sim_status(session)
+    world = get_world_snapshot(session)
 
     day = sim.get("day", 0)
     paused = sim.get("paused", False)
@@ -42,25 +51,23 @@ def handle_status(update, client_api: httpx.Client) -> str:
     return "\n".join(lines)
 
 
-def handle_pause(update, client_api: httpx.Client,
-                 admin_key: str = "change-me") -> str:
+def handle_pause(update, session: Session, admin_key: str = "change-me") -> str:
     if not getattr(update, "is_admin", False):
         return "Only an admin can pause the simulation."
-    client_api.post(
-        _API + "/api/admin/simulation/pause",
-        headers={"X-Admin-Key": admin_key},
-    )
+    from app.models.admin import get_sim_state
+    state = get_sim_state(session)
+    state.paused = True
+    session.commit()
     return "Paused."
 
 
-def handle_resume(update, client_api: httpx.Client,
-                 admin_key: str = "change-me") -> str:
+def handle_resume(update, session: Session, admin_key: str = "change-me") -> str:
     if not getattr(update, "is_admin", False):
         return "Only an admin can resume the simulation."
-    client_api.post(
-        _API + "/api/admin/simulation/resume",
-        headers={"X-Admin-Key": admin_key},
-    )
+    from app.models.admin import get_sim_state
+    state = get_sim_state(session)
+    state.paused = False
+    session.commit()
     return "Resumed."
 
 

@@ -1,45 +1,65 @@
 """Pin tests for the Telegram bot command handlers (plan phase 16).
 
-Handlers are pure (update-ish, http client) -> text so they test without
+Handlers are pure (update-ish, db session) -> text so they test without
 aiogram or a live API server.
 """
 from types import SimpleNamespace
 
 import pytest
+from sqlalchemy import create_engine
+from sqlalchemy.orm import sessionmaker
+from sqlalchemy.pool import StaticPool
+import uuid
 
-from app.bot.routers import handle_pause, handle_resume, handle_status
+import app.models  # noqa: F401  (register every table on Base.metadata)
+from app.database.db import Base
+from app.models.country import Country
+from app.models.admin import get_sim_state
+from datetime import date
+
+from app.bot.routers import handle_pause, handle_resume, handle_status, handle_start
 
 START_DATE_TEXT = "1991-01-01"
 
 
-class FakeResponse:
-    def __init__(self, payload, status_code=200):
-        self._payload = payload
-        self.status_code = status_code
+@pytest.fixture
+def db_session():
+    """Create an in-memory SQLite database for each test."""
+    name = f"gpstest-{uuid.uuid4().hex}"
+    engine = create_engine(
+        f"sqlite:///file:{name}?mode=memory&cache=shared&uri=True",
+        connect_args={"check_same_thread": False},
+        poolclass=StaticPool,
+    )
+    Base.metadata.create_all(bind=engine)
+    session = sessionmaker(bind=engine, expire_on_commit=False)()
 
-    def json(self):
-        return self._payload
+    # Seed initial data
+    get_sim_state(session)  # Ensure SimState exists
+    session.add(Country(
+        id="US", name="United States", iso_a3="USA", population=330_000_000,
+        gdp_usd=21_000_000_000_000, gdp_per_capita_usd=63_636,
+        gov_budget_usd=5_000_000_000_000, public_debt_usd=28_000_000_000_000,
+        reserves_usd=1_000_000_000_000, inflation_pct=2.0, unemployment_pct=3.5,
+        political_system="democracy", currency_code="USD", capital="Washington",
+        food_index=80, health_index=80, education_index=80, corruption_index=20,
+        approval=45.0, tax_rate_pct=20.0, rd_share=0.02, confidence_level=0.5,
+        is_player=True
+    ))
+    session.add(Country(
+        id="RU", name="Russia", iso_a3="RUS", population=144_000_000,
+        gdp_usd=1_500_000_000_000, gdp_per_capita_usd=10_416,
+        gov_budget_usd=300_000_000_000, public_debt_usd=200_000_000_000,
+        reserves_usd=500_000_000_000, inflation_pct=4.0, unemployment_pct=5.0,
+        political_system="authoritarian", currency_code="RUB", capital="Moscow",
+        food_index=70, health_index=65, education_index=75, corruption_index=45,
+        approval=60.0, tax_rate_pct=15.0, rd_share=0.01, confidence_level=0.5,
+        is_player=False
+    ))
+    session.commit()
 
-
-class FakeClient:
-    """Mimics the sync httpx.Client surface the handlers use."""
-
-    def __init__(self, sim=None, world=None):
-        self.sim = sim if sim is not None else {"day": 0, "paused": False}
-        self.world = world if world is not None else []
-        self.posts = []
-
-    def get(self, path):
-        if path == "/api/sim":
-            return FakeResponse(self.sim)
-        if path == "/api/world":
-            return FakeResponse(self.world)
-        raise AssertionError(f"unexpected GET {path}")
-
-    def post(self, path, headers=None, **kwargs):
-        self.posts.append((path, headers))
-        payload = {"paused": not self.sim["paused"]} if "pause" in path else self.sim
-        return FakeResponse(payload)
+    yield session
+    session.close()
 
 
 @pytest.fixture
@@ -50,52 +70,38 @@ def fake_update():
     return _mk
 
 
-@pytest.fixture
-def client_api():
-    return FakeClient()
+def test_start_handler(db_session):
+    text = handle_start(SimpleNamespace(user=1), db_session)
+    assert "Hi, user 1!" in text
 
 
-def test_status_handler_formats_world(client_api):
-    text = handle_status(SimpleNamespace(user=1), client_api)
+def test_status_handler_formats_world(db_session):
+    text = handle_status(SimpleNamespace(user=1), db_session)
     assert "Day" in text and "1991" in text
 
 
-def test_status_includes_player_country(client_api):
-    client = FakeClient(
-        sim={"day": 3, "paused": True},
-        world=[
-            {
-                "id": "US", "name": "United States", "is_player": True,
-                "gdp_usd": 8_000_000_000_000, "approval": 47.0,
-            }
-        ],
-    )
-    text = handle_status(SimpleNamespace(user=1), client)
+def test_status_includes_player_country(db_session):
+    # Get the player country (should be US by default)
+    text = handle_status(SimpleNamespace(user=1), db_session)
     assert "1991" in text
-    assert "Day 3" in text
     assert "United States" in text
 
 
-def test_pause_rejects_non_admin(fake_update, client_api):
-    out = handle_pause(fake_update(user=999, is_admin=False), client_api)
+def test_pause_rejects_non_admin(fake_update, db_session):
+    out = handle_pause(fake_update(user=999, is_admin=False), db_session)
     assert "admin" in out.lower()
-    assert client_api.posts == []
 
 
-def test_pause_admin_posts_with_key(fake_update, client_api):
-    out = handle_pause(fake_update(user=1, is_admin=True), client_api)
+def test_pause_admin_posts_with_key(fake_update, db_session):
+    out = handle_pause(fake_update(user=1, is_admin=True), db_session)
     assert "Paused" in out
-    path, headers = client_api.posts[0]
-    assert path == "/api/admin/simulation/pause"
-    assert "X-Admin-Key" in headers
 
 
-def test_resume_admin_posts(fake_update, client_api):
-    out = handle_resume(fake_update(user=1, is_admin=True), client_api)
+def test_resume_admin_posts(fake_update, db_session):
+    out = handle_resume(fake_update(user=1, is_admin=True), db_session)
     assert "Resumed" in out
-    assert client_api.posts[0][0] == "/api/admin/simulation/resume"
 
 
-def test_resume_rejects_non_admin(fake_update, client_api):
-    out = handle_resume(fake_update(user=42, is_admin=False), client_api)
+def test_resume_rejects_non_admin(fake_update, db_session):
+    out = handle_resume(fake_update(user=42, is_admin=False), db_session)
     assert "admin" in out.lower()

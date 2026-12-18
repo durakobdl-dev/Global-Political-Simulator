@@ -32,6 +32,7 @@ from aiogram.types import (
 from app.bot.middlewares import is_admin
 from app.bot.routers import handle_pause, handle_resume, handle_start, handle_status
 from app.core.config import settings
+from app.database.db import SessionLocal
 
 logger = logging.getLogger(__name__)
 
@@ -81,12 +82,14 @@ def _client() -> httpx.Client:
 
 @router.message(CommandStart())
 async def start(message: Message, bot: Bot) -> None:
-    await message.answer(handle_start(_ns(message), _client()))
+    with SessionLocal() as db:
+        await message.answer(handle_start(_ns(message), db))
 
 
 @router.message(F.text == "/status")
 async def status(message: Message, bot: Bot) -> None:
-    text = handle_status(_ns(message), _client())
+    with SessionLocal() as db:
+        text = handle_status(_ns(message), db)
     kb = InlineKeyboardMarkup(
         inline_keyboard=[
             [InlineKeyboardButton(text="Open game", url=_WEB_URL)]
@@ -97,12 +100,14 @@ async def status(message: Message, bot: Bot) -> None:
 
 @router.message(F.text == "/pause")
 async def pause(message: Message, bot: Bot) -> None:
-    await message.answer(handle_pause(_ns(message), _client(), _ADMIN_KEY))
+    with SessionLocal() as db:
+        await message.answer(handle_pause(_ns(message), db, _ADMIN_KEY))
 
 
 @router.message(F.text == "/resume")
 async def resume(message: Message, bot: Bot) -> None:
-    await message.answer(handle_resume(_ns(message), _client(), _ADMIN_KEY))
+    with SessionLocal() as db:
+        await message.answer(handle_resume(_ns(message), db, _ADMIN_KEY))
 
 
 def _ns(message: Message) -> SimpleNamespace:
