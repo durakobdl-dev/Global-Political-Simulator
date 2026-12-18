@@ -530,8 +530,20 @@ class GameWorld:
 
     def run_military_tick(self, rel_map: dict, country_map: dict) -> None:
         """Resolve one battle per at-war pair, manage front progress,
-        and handle war endings (occupation, capitulation, truce)."""
-        from app.services.military.conflicts import resolve_conflict, end_war, _get_or_create_front
+        and handle war endings (occupation, capitulation, truce).
+
+        Stall semantics: stall_days counts game days since the front
+        last set a new |progress| record. A battle that sets a record
+        resets it to 0; a battle without a record (the winner flipped
+        back, near-equal strengths) grows it by the days elapsed since
+        the last battle. A front stalled for Front.STALE_DAYS ends as
+        a truce — checked BEFORE the battle gate so the stale path is
+        reachable even while the battle cooldown still holds.
+        """
+        from app.models.military import Front
+        from app.services.military.conflicts import (
+            resolve_conflict, end_war, _get_or_create_front,
+            FRONT_PROGRESS_STEP)
 
         day = self.time.day_index
         resolved_any = False
@@ -541,30 +553,47 @@ class GameWorld:
             rel = rel_map[key]
             if not getattr(rel, 'at_war', False):
                 continue
+
+            att, def_ = key[0], key[1]
+            front = (self.session.query(Front)
+                     .filter(Front.att_id == att, Front.def_id == def_)
+                     .one_or_none())
+
+            # Stale check before the battle gate: a stalled front ends
+            # as a truce even if no battle is due this tick.
+            if front is not None and front.is_stale():
+                resolved_any = True
+                end_war(self, att, def_, "att", "truce", day)
+                continue
+
             if (rel.resolved_day or 0) > day - WAR_RESOLUTION_COOLDOWN_DAYS:
                 continue
 
             resolved_any = True
-            # canonical (a<b) pair: a is attacker, b is defender
-            att, def_ = key[0], key[1]
-
-            # Get or create front for this war
-            front = _get_or_create_front(self.session, att, def_, day)
+            if front is None:
+                front = _get_or_create_front(self.session, att, def_, day)
 
             # Resolve battle
             outcome = resolve_conflict(self, att, def_, day=day, seed="W1")
             rel.resolved_day = day
-            front.last_battle_day = day
 
-            # Update front progress based on battle outcome
-            # edge is in [0, 1], so progress change is 3 + edge ≈ 3–4
-            progress_delta = 3.0 + outcome.edge
+            # Update front progress: step = FRONT_PROGRESS_STEP + edge.
+            # edge is in [0, 1], so a battle moves the front ~8-9 points.
+            prev_abs = abs(front.progress)
+            prev_last = front.last_battle_day
+            progress_delta = FRONT_PROGRESS_STEP + outcome.edge
             if outcome.winner == att:
                 front.progress += progress_delta
-                front.stall_days = 0
             else:
                 front.progress -= progress_delta
+
+            # Stall: a new |progress| record resets the counter;
+            # otherwise it grows by the days since the last battle.
+            if abs(front.progress) > prev_abs:
                 front.stall_days = 0
+            else:
+                front.stall_days += day - prev_last
+            front.last_battle_day = day
 
             ev = GameEvent(
                 category="military",
@@ -581,18 +610,12 @@ class GameWorld:
 
             # Check war ending conditions
             if front.attacker_won():
-                end_war(self, att, def_, att, "occupation", day)
+                end_war(self, att, def_, "att", "occupation", day)
             elif front.defender_won():
-                end_war(self, att, def_, def_, "capitulation", day)
+                end_war(self, att, def_, "def", "capitulation", day)
             elif front.is_stale():
                 # Stale front: truce without reparations
-                end_war(self, att, def_, att, "truce", day)  # attacker as nominal winner for event
-            else:
-                # War continues: increment stall_days if no progress
-                # (stall_days already reset to 0 above when there's progress)
-                # But if edge was 0 and progress didn't change? edge is always >= 0
-                # and progress_delta >= 3, so progress always changes.
-                pass
+                end_war(self, att, def_, "att", "truce", day)
 
         # Only persist when a battle actually happened this tick; the
         # run_tick() commit at tick end covers the no-change case.

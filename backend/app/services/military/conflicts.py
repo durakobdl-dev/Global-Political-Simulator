@@ -27,6 +27,14 @@ BASE_LOSS = 0.03   # 3% base loss for loser
 EDGE_K = 0.05      # edge coefficient (5%)
 WINNER_LOSS = 0.01 # flat 1% GDP loss for winner per battle
 
+# Front progress step per battle (Phase 12): base move + edge modifier.
+# edge ∈ [0,1], so total delta per battle = FRONT_PROGRESS_STEP + edge.
+# Calibrated so 100 progress -> 60-150 days (2-5 month corridor) at
+# WAR_RESOLUTION_COOLDOWN_DAYS=7: 100/10 = 10 battles x 7d = 70d average
+# scenario; decisive (edge~0.95) is ~9 battles = 63d. Jitter/sub-threshold
+# crossings add 1-2 battles without leaving the corridor.
+FRONT_PROGRESS_STEP = 10.0
+
 
 @dataclass(frozen=True)
 class ConflictOutcome:
@@ -211,14 +219,18 @@ def end_war(world, att: str, def_: str, winner: str, reason: str, day: int) -> N
         session.flush()
 
     rel.at_war = False
+    # Re-anchor the drift baseline to 0 (peace) after any ending so
+    # mean reversion cannot drag the pair back through the war
+    # threshold: endless re-war flows are impossible by construction.
+    rel.baseline = 0.0
     if reason != "truce":
         if winner == att:
-            rel.score = min(100, (rel.score or 0) + DIPLOMACY_SCORE_SHIFT)
+            rel.score = min(100, 0.0 + DIPLOMACY_SCORE_SHIFT)
         else:
-            rel.score = max(-100, (rel.score or 0) - DIPLOMACY_SCORE_SHIFT)
+            rel.score = max(-100, 0.0 - DIPLOMACY_SCORE_SHIFT)
     else:
-        # Truce: reset score to 0
-        rel.score = 0
+        # Truce: neutral, no score memory
+        rel.score = 0.0
 
     # Delete front
     front = (session.query(Front)
