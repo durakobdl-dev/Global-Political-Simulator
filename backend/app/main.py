@@ -75,6 +75,29 @@ def _install_task_death_logging() -> None:
 async def lifespan(app: FastAPI):
     # Create tables that already have models defined; rest land via Alembic.
     Base.metadata.create_all(bind=engine)
+
+    # Seed initial countries data if DB is empty (first deploy on Neon/Render)
+    from app.database.db import SessionLocal
+    from app.models.country import Country
+    from scripts.load_seed import load_seed
+    import json
+    from pathlib import Path
+
+    session = SessionLocal()
+    try:
+        country_count = session.query(Country).count()
+        if country_count == 0:
+            logger.info("[boot] DB empty — loading seed data (190 countries)...")
+            seed_path = Path(__file__).resolve().parents[1] / "data" / "historical" / "countries_1991.json"
+            with open(seed_path, encoding="utf-8") as fh:
+                seed = json.load(fh)
+            n = load_seed(session, seed)
+            logger.info("[boot] seeded %d countries", n)
+        else:
+            logger.info("[boot] DB already has %d countries — skipping seed", country_count)
+    finally:
+        session.close()
+
     start_scheduler(settings.SECONDS_PER_GAME_DAY)
     # Bot polling in the SAME process (Render free plan: a separate worker
     # would go idle-sleep and stop receiving updates).
