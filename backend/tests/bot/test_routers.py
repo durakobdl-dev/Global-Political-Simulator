@@ -3,6 +3,7 @@
 Handlers are pure (update-ish, db session) -> text so they test without
 aiogram or a live API server.
 """
+import asyncio
 from types import SimpleNamespace
 
 import pytest
@@ -17,6 +18,7 @@ from app.models.country import Country
 from app.models.admin import get_sim_state
 from datetime import date
 
+from app.bot.main import status
 from app.bot.routers import handle_pause, handle_resume, handle_status, handle_start
 
 START_DATE_TEXT = "1991-01-01"
@@ -70,6 +72,24 @@ def fake_update():
     return _mk
 
 
+def make_message():
+    return SimpleNamespace(
+        from_user=SimpleNamespace(id=1),
+        text="/status",
+    )
+
+
+def make_answer():
+    captured = {}
+
+    async def _answer(text, reply_markup=None):
+        captured["text"] = text
+        captured["reply_markup"] = reply_markup
+        return SimpleNamespace(message_id=1)
+
+    return _answer, captured
+
+
 def test_start_handler(db_session):
     text = handle_start(SimpleNamespace(user=1), db_session)
     assert "Hi, user 1!" in text
@@ -81,7 +101,6 @@ def test_status_handler_formats_world(db_session):
 
 
 def test_status_includes_player_country(db_session):
-    # Get the player country (should be US by default)
     text = handle_status(SimpleNamespace(user=1), db_session)
     assert "1991" in text
     assert "United States" in text
@@ -105,3 +124,35 @@ def test_resume_admin_posts(fake_update, db_session):
 def test_resume_rejects_non_admin(fake_update, db_session):
     out = handle_resume(fake_update(user=42, is_admin=False), db_session)
     assert "admin" in out.lower()
+
+
+# --- URL validation tests for /status inline button ---
+
+def test_status_no_button_when_gps_web_url_is_empty(monkeypatch, db_session):
+    """Empty GPS_WEB_URL → no inline keyboard button."""
+    monkeypatch.setenv("GPS_WEB_URL", "")
+    msg = make_message()
+    answer, captured = make_answer()
+    msg.answer = answer
+    asyncio.run(status(msg, None))
+    assert captured["reply_markup"] is None
+
+
+def test_status_button_with_valid_https_url(monkeypatch, db_session):
+    """Valid GPS_WEB_URL=https://... → inline keyboard with button."""
+    monkeypatch.setenv("GPS_WEB_URL", "https://example.com/mini-app")
+    msg = make_message()
+    answer, captured = make_answer()
+    msg.answer = answer
+    asyncio.run(status(msg, None))
+    assert captured["reply_markup"] is not None
+
+
+def test_status_button_with_localhost_url_no_button(monkeypatch, db_session):
+    """localhost URL → no inline keyboard button (not HTTPS)."""
+    monkeypatch.setenv("GPS_WEB_URL", "http://localhost:5173")
+    msg = make_message()
+    answer, captured = make_answer()
+    msg.answer = answer
+    asyncio.run(status(msg, None))
+    assert captured["reply_markup"] is None

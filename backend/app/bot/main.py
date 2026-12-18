@@ -90,11 +90,15 @@ async def start(message: Message, bot: Bot) -> None:
 async def status(message: Message, bot: Bot) -> None:
     with SessionLocal() as db:
         text = handle_status(_ns(message), db)
-    kb = InlineKeyboardMarkup(
-        inline_keyboard=[
-            [InlineKeyboardButton(text="Open game", url=_WEB_URL)]
-        ]
-    )
+    # Build inline keyboard only if GPS_WEB_URL is valid HTTPS
+    _url = os.environ.get("GPS_WEB_URL", "http://localhost:5173")
+    kb = None
+    if _url.startswith("https://"):
+        kb = InlineKeyboardMarkup(
+            inline_keyboard=[
+                [InlineKeyboardButton(text="Open game", url=_url)]
+            ]
+        )
     await message.answer(text, reply_markup=kb)
 
 
